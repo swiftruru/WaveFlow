@@ -3350,7 +3350,19 @@
       "reset": "모양 초기화",
       "showNextLine": "다음 줄 표시",
       "showProgress": "진행 막대 표시",
-      "hideOnPause": "일시 정지 시 숨기기"
+      "hideOnPause": "일시 정지 시 숨기기",
+      "presets": {
+        "title": "프리셋",
+        "subtitle": "프리셋은 클릭 한 번으로 글자의 전체 모양을 설정합니다. 나만의 프리셋을 저장해 두면 언제든 되돌릴 수 있습니다.",
+        "namePlaceholder": "프리셋 이름",
+        "save": "현재 모양 저장",
+        "delete": "프리셋 {{name}} 삭제",
+        "names": {
+          "emerald": "에메랄드",
+          "dustyRose": "더스티 로즈",
+          "amber": "앰버"
+        }
+      }
     },
     "testTone": {
       "title": "출력 테스트",

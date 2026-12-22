@@ -3424,7 +3424,19 @@
       "reset": "Restablecer apariencia",
       "showNextLine": "Mostrar la línea siguiente",
       "showProgress": "Mostrar barra de progreso",
-      "hideOnPause": "Ocultar en pausa"
+      "hideOnPause": "Ocultar en pausa",
+      "presets": {
+        "title": "Ajustes predefinidos",
+        "subtitle": "Un ajuste predefinido cambia todo el aspecto del texto con un clic. Guarda el tuyo para volver a él.",
+        "namePlaceholder": "Nombre del ajuste",
+        "save": "Guardar el aspecto actual",
+        "delete": "Eliminar el ajuste {{name}}",
+        "names": {
+          "emerald": "Esmeralda",
+          "dustyRose": "Rosa palo",
+          "amber": "Ámbar"
+        }
+      }
     },
     "testTone": {
       "title": "Probar la salida",

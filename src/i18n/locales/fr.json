@@ -3424,7 +3424,19 @@
       "reset": "Réinitialiser l'apparence",
       "showNextLine": "Afficher la ligne suivante",
       "showProgress": "Afficher la progression",
-      "hideOnPause": "Masquer pendant la pause"
+      "hideOnPause": "Masquer pendant la pause",
+      "presets": {
+        "title": "Préréglages",
+        "subtitle": "Un préréglage règle toute l'apparence du texte en un clic. Enregistrez la vôtre pour la retrouver.",
+        "namePlaceholder": "Nom du préréglage",
+        "save": "Enregistrer l'apparence actuelle",
+        "delete": "Supprimer le préréglage {{name}}",
+        "names": {
+          "emerald": "Émeraude",
+          "dustyRose": "Vieux rose",
+          "amber": "Ambre"
+        }
+      }
     },
     "testTone": {
       "title": "Tester la sortie",

@@ -3350,7 +3350,19 @@
       "reset": "外観をリセット",
       "showNextLine": "次の行を表示",
       "showProgress": "進行状況バーを表示",
-      "hideOnPause": "一時停止中は隠す"
+      "hideOnPause": "一時停止中は隠す",
+      "presets": {
+        "title": "プリセット",
+        "subtitle": "プリセットは、文字の見た目全体をワンクリックで設定します。自分のものを保存しておけば、いつでも戻せます。",
+        "namePlaceholder": "プリセット名",
+        "save": "現在の見た目を保存",
+        "delete": "プリセット「{{name}}」を削除",
+        "names": {
+          "emerald": "エメラルド",
+          "dustyRose": "ダスティローズ",
+          "amber": "アンバー"
+        }
+      }
     },
     "testTone": {
       "title": "出力をテスト",

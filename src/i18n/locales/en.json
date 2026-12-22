@@ -3353,7 +3353,19 @@
       "reset": "Reset appearance",
       "showNextLine": "Show next line",
       "showProgress": "Show progress bar",
-      "hideOnPause": "Hide while paused"
+      "hideOnPause": "Hide while paused",
+      "presets": {
+        "title": "Presets",
+        "subtitle": "A preset sets the whole look of the text in one click. Save your own to come back to it.",
+        "namePlaceholder": "Preset name",
+        "save": "Save current look",
+        "delete": "Delete the preset {{name}}",
+        "names": {
+          "emerald": "Emerald",
+          "dustyRose": "Dusty rose",
+          "amber": "Amber"
+        }
+      }
     },
     "testTone": {
       "title": "Test the output",

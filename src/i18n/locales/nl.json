@@ -3353,7 +3353,19 @@
       "reset": "Weergave herstellen",
       "showNextLine": "Volgende regel tonen",
       "showProgress": "Voortgangsbalk tonen",
-      "hideOnPause": "Verbergen bij pauze"
+      "hideOnPause": "Verbergen bij pauze",
+      "presets": {
+        "title": "Voorinstellingen",
+        "subtitle": "Een voorinstelling bepaalt het hele uiterlijk van de tekst met één klik. Bewaar je eigen om ernaar terug te keren.",
+        "namePlaceholder": "Naam van de voorinstelling",
+        "save": "Huidig uiterlijk bewaren",
+        "delete": "Voorinstelling {{name}} verwijderen",
+        "names": {
+          "emerald": "Smaragd",
+          "dustyRose": "Oudroze",
+          "amber": "Amber"
+        }
+      }
     },
     "testTone": {
       "title": "Uitvoer testen",

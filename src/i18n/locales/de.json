@@ -3353,7 +3353,19 @@
       "reset": "Darstellung zurücksetzen",
       "showNextLine": "Nächste Zeile anzeigen",
       "showProgress": "Fortschrittsbalken anzeigen",
-      "hideOnPause": "Bei Pause ausblenden"
+      "hideOnPause": "Bei Pause ausblenden",
+      "presets": {
+        "title": "Voreinstellungen",
+        "subtitle": "Eine Voreinstellung legt das gesamte Aussehen des Textes mit einem Klick fest. Speichere deine eigene, um zu ihr zurückzukehren.",
+        "namePlaceholder": "Name der Voreinstellung",
+        "save": "Aktuelles Aussehen speichern",
+        "delete": "Voreinstellung {{name}} löschen",
+        "names": {
+          "emerald": "Smaragd",
+          "dustyRose": "Altrosa",
+          "amber": "Bernstein"
+        }
+      }
     },
     "testTone": {
       "title": "Ausgabe testen",

@@ -85,6 +85,52 @@ export const DEFAULT_DESKTOP_LYRICS_STYLE: DesktopLyricsStyle =
   SETTINGS["ui.desktop_lyrics_style"].defaultValue;
 
 /**
+ * The fields that say how the text looks, as opposed to what the window
+ * shows and when. A preset holds these and nothing else, so applying one
+ * leaves the translation, the next line, the progress bar and the pause
+ * behaviour as they were.
+ */
+export const DESKTOP_LYRICS_LOOK_FIELDS = [
+  "fontSize",
+  "fontWeight",
+  "letterSpacing",
+  "lineHeight",
+  "textColor",
+  "highlightColor",
+  "outlineWidth",
+  "outlineColor",
+  "secondLineScale",
+  "secondLineOpacity",
+  "fillSoftness",
+  "backgroundOpacity",
+] as const satisfies ReadonlyArray<keyof DesktopLyricsStyle>;
+
+export type DesktopLyricsLook = Pick<
+  DesktopLyricsStyle,
+  (typeof DESKTOP_LYRICS_LOOK_FIELDS)[number]
+>;
+
+export function desktopLyricsLook(style: DesktopLyricsLook): DesktopLyricsLook {
+  const look: Partial<Record<keyof DesktopLyricsLook, number | string>> = {};
+  for (const field of DESKTOP_LYRICS_LOOK_FIELDS) look[field] = style[field];
+  return look as DesktopLyricsLook;
+}
+
+/** Whether two looks are the same, colours compared whatever their case. */
+export function sameDesktopLyricsLook(
+  a: DesktopLyricsLook,
+  b: DesktopLyricsLook,
+): boolean {
+  return DESKTOP_LYRICS_LOOK_FIELDS.every((field) => {
+    const x = a[field];
+    const y = b[field];
+    return typeof x === "string" && typeof y === "string"
+      ? x.toLowerCase() === y.toLowerCase()
+      : x === y;
+  });
+}
+
+/**
  * The outline, as text shadows rather than `-webkit-text-stroke`. A
  * stroke is centred on the glyph edge, so it eats into thin letters at
  * small sizes and needs `paint-order` to sit behind the fill, which HTML

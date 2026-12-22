@@ -3425,7 +3425,19 @@
       "reset": "Repor aspeto",
       "showNextLine": "Mostrar a linha seguinte",
       "showProgress": "Mostrar barra de progresso",
-      "hideOnPause": "Ocultar em pausa"
+      "hideOnPause": "Ocultar em pausa",
+      "presets": {
+        "title": "Predefinições",
+        "subtitle": "Uma predefinição define todo o aspeto do texto com um clique. Guarde a sua para voltar a ela.",
+        "namePlaceholder": "Nome da predefinição",
+        "save": "Guardar o aspeto atual",
+        "delete": "Eliminar a predefinição {{name}}",
+        "names": {
+          "emerald": "Esmeralda",
+          "dustyRose": "Rosa-velho",
+          "amber": "Âmbar"
+        }
+      }
     },
     "testTone": {
       "title": "Testar a saída",

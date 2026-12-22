@@ -31,6 +31,7 @@ import {
   useDesktopLyricsStyle,
   type DesktopLyricsStyle,
 } from "../../../hooks/useDesktopLyricsStyle";
+import { DesktopLyricsPresets } from "./DesktopLyricsPresets";
 import { ColorField, RangeField, ToggleField } from "./LyricsStyleFields";
 
 /** The preview's ceiling, in px: the card is narrower than the overlay,
@@ -204,6 +205,12 @@ export function DesktopLyricsCard() {
           )}
         </div>
       </div>
+
+      <DesktopLyricsPresets
+        style={style}
+        disabled={!ready}
+        onApply={(look) => update(look)}
+      />
 
       <fieldset disabled={!ready} className="grid gap-3 @xl:grid-cols-2">
         <legend className="sr-only">

@@ -3429,7 +3429,19 @@
       "reset": "Redefinir aparência",
       "showNextLine": "Mostrar a próxima linha",
       "showProgress": "Mostrar barra de progresso",
-      "hideOnPause": "Ocultar em pausa"
+      "hideOnPause": "Ocultar em pausa",
+      "presets": {
+        "title": "Predefinições",
+        "subtitle": "Uma predefinição define toda a aparência do texto com um clique. Salve a sua para voltar a ela.",
+        "namePlaceholder": "Nome da predefinição",
+        "save": "Salvar a aparência atual",
+        "delete": "Excluir a predefinição {{name}}",
+        "names": {
+          "emerald": "Esmeralda",
+          "dustyRose": "Rosa antigo",
+          "amber": "Âmbar"
+        }
+      }
     },
     "testTone": {
       "title": "Testar a saída",

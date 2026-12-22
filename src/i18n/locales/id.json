@@ -3350,7 +3350,19 @@
       "reset": "Atur ulang tampilan",
       "showNextLine": "Tampilkan baris berikutnya",
       "showProgress": "Tampilkan bilah progres",
-      "hideOnPause": "Sembunyikan saat dijeda"
+      "hideOnPause": "Sembunyikan saat dijeda",
+      "presets": {
+        "title": "Preset",
+        "subtitle": "Preset mengatur seluruh tampilan teks dalam satu klik. Simpan milik Anda agar bisa kembali ke sana.",
+        "namePlaceholder": "Nama preset",
+        "save": "Simpan tampilan saat ini",
+        "delete": "Hapus preset {{name}}",
+        "names": {
+          "emerald": "Zamrud",
+          "dustyRose": "Mawar pudar",
+          "amber": "Amber"
+        }
+      }
     },
     "testTone": {
       "title": "Uji keluaran",

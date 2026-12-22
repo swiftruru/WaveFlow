@@ -3427,7 +3427,19 @@
       "reset": "Ripristina aspetto",
       "showNextLine": "Mostra la riga successiva",
       "showProgress": "Mostra barra di avanzamento",
-      "hideOnPause": "Nascondi in pausa"
+      "hideOnPause": "Nascondi in pausa",
+      "presets": {
+        "title": "Preimpostazioni",
+        "subtitle": "Una preimpostazione definisce tutto l'aspetto del testo con un clic. Salva la tua per ritrovarla.",
+        "namePlaceholder": "Nome della preimpostazione",
+        "save": "Salva l'aspetto attuale",
+        "delete": "Elimina la preimpostazione {{name}}",
+        "names": {
+          "emerald": "Smeraldo",
+          "dustyRose": "Rosa antico",
+          "amber": "Ambra"
+        }
+      }
     },
     "testTone": {
       "title": "Prova l'uscita",

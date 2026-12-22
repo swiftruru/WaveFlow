@@ -3353,7 +3353,19 @@
       "reset": "Görünümü sıfırla",
       "showNextLine": "Sonraki satırı göster",
       "showProgress": "İlerleme çubuğunu göster",
-      "hideOnPause": "Duraklatıldığında gizle"
+      "hideOnPause": "Duraklatıldığında gizle",
+      "presets": {
+        "title": "Ön ayarlar",
+        "subtitle": "Bir ön ayar, metnin tüm görünümünü tek tıklamayla belirler. Geri dönmek için kendinizinkini kaydedin.",
+        "namePlaceholder": "Ön ayar adı",
+        "save": "Geçerli görünümü kaydet",
+        "delete": "{{name}} ön ayarını sil",
+        "names": {
+          "emerald": "Zümrüt",
+          "dustyRose": "Gül kurusu",
+          "amber": "Kehribar"
+        }
+      }
     },
     "testTone": {
       "title": "Çıkışı test et",
