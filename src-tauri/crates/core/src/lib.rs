@@ -20,6 +20,7 @@ pub mod automix;
 pub mod domain;
 pub mod enrichment;
 pub mod error;
+pub mod fonts;
 pub mod handoff;
 pub mod home_suggestion;
 pub mod inventory;

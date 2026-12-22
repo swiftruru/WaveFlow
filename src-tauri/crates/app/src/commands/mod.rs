@@ -20,6 +20,7 @@ pub mod dlna;
 pub mod duplicates;
 pub mod edit;
 pub mod enrichment;
+pub mod fonts;
 pub mod global_shortcuts;
 pub mod home_suggestion;
 pub mod integration;
