@@ -16,7 +16,6 @@ import { usePlayerPosition } from "../../hooks/usePlayerPosition";
 import { useTrackLyrics } from "../../hooks/useTrackLyrics";
 import { useKaraokeWordFill } from "../../hooks/useKaraokeWordFill";
 import {
-  DESKTOP_LYRICS_SECOND_SCALE,
   desktopLyricsSecondWeight,
   useDesktopLyricsLineStyle,
   useDesktopLyricsStyle,
@@ -282,14 +281,14 @@ export function DesktopLyrics() {
         </FitLine>
         {second && (
           <FitLine
-            size={Math.round(style.fontSize * DESKTOP_LYRICS_SECOND_SCALE)}
+            size={Math.round(style.fontSize * style.secondLineScale)}
             fitKey={`${fitStyle}:${second}`}
             look={style}
             className={LINE_CLASS}
             style={{
               fontWeight: desktopLyricsSecondWeight(style.fontWeight),
               color: "var(--dl-text)",
-              opacity: 0.85,
+              opacity: style.secondLineOpacity,
             }}
           >
             {second}
@@ -299,7 +298,7 @@ export function DesktopLyrics() {
           <ProgressBar
             durationMs={durationMs}
             thickness={Math.max(3, Math.round(style.fontSize / 12))}
-            outlined={style.outlineWidth > 0}
+            rimColor={style.outlineWidth > 0 ? style.outlineColor : null}
           />
         )}
       </div>
@@ -316,11 +315,12 @@ export function DesktopLyrics() {
 function ProgressBar({
   durationMs,
   thickness,
-  outlined,
+  rimColor,
 }: {
   durationMs: number;
   thickness: number;
-  outlined: boolean;
+  /** The outline's colour when the text has one, `null` when it has none. */
+  rimColor: string | null;
 }) {
   const positionMs = usePlayerPosition();
   const fraction = Math.min(1, Math.max(0, positionMs / durationMs));
@@ -330,11 +330,14 @@ function ProgressBar({
       className="mt-[0.4em] w-full shrink-0 overflow-hidden rounded-full"
       style={{
         height: thickness,
-        // The track in the text colour, faint; a dark rim when the text
-        // has an outline, so the bar stays visible on a light desktop too.
+        // The track in the text colour, faint; a rim in the outline's
+        // colour when the text has one, so the bar stays visible on the
+        // desktops the outline was chosen for.
         backgroundColor:
           "color-mix(in srgb, var(--dl-text) 25%, transparent)",
-        boxShadow: outlined ? "0 0 0 1px rgba(0,0,0,0.55)" : undefined,
+        boxShadow: rimColor
+          ? `0 0 0 1px color-mix(in srgb, ${rimColor} 55%, transparent)`
+          : undefined,
       }}
     >
       <div

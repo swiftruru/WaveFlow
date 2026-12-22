@@ -6,7 +6,6 @@ import { ToggleSwitch } from "../../common/ToggleSwitch";
 import { useDesktopLyricsStatus } from "../../../hooks/useDesktopLyricsStatus";
 import {
   BACKGROUND_OPACITY_MAX,
-  DESKTOP_LYRICS_SECOND_SCALE,
   FONT_SIZE_MAX,
   FONT_SIZE_MIN,
   FONT_WEIGHT_MAX,
@@ -19,6 +18,12 @@ import {
   LINE_HEIGHT_MIN,
   LINE_HEIGHT_STEP,
   OUTLINE_WIDTH_MAX,
+  SECOND_LINE_OPACITY_MAX,
+  SECOND_LINE_OPACITY_MIN,
+  SECOND_LINE_OPACITY_STEP,
+  SECOND_LINE_SCALE_MAX,
+  SECOND_LINE_SCALE_MIN,
+  SECOND_LINE_SCALE_STEP,
   desktopLyricsSecondWeight,
   useDesktopLyricsLineStyle,
   useDesktopLyricsStyle,
@@ -46,9 +51,12 @@ export function DesktopLyricsCard() {
   const previewUnsung = t("settings.desktopLyrics.previewUnsung");
   const previewNext = t("settings.desktopLyrics.previewNext");
   const previewSize = Math.min(style.fontSize, PREVIEW_FONT_SIZE_MAX);
-  // Letter spacing is a share of the font size; said as a percentage, the
-  // way the background's opacity is.
-  const letterSpacingText = `${Math.round(style.letterSpacing * 100)}%`;
+  // Shares of the font size or of the line above; said as percentages,
+  // the way the background's opacity is.
+  const percent = (share: number) => `${Math.round(share * 100)}%`;
+  const letterSpacingText = percent(style.letterSpacing);
+  const secondLineSizeText = percent(style.secondLineScale);
+  const secondLineOpacityText = percent(style.secondLineOpacity);
 
   return (
     <section
@@ -138,10 +146,10 @@ export function DesktopLyricsCard() {
               look={style}
               text={previewNext}
               style={{
-                fontSize: Math.round(previewSize * DESKTOP_LYRICS_SECOND_SCALE),
+                fontSize: Math.round(previewSize * style.secondLineScale),
                 fontWeight: desktopLyricsSecondWeight(style.fontWeight),
                 color: style.textColor,
-                opacity: 0.85,
+                opacity: style.secondLineOpacity,
               }}
             >
               {previewNext}
@@ -224,6 +232,31 @@ export function DesktopLyricsCard() {
           step={1}
           value={style.outlineWidth}
           onChange={(outlineWidth) => update({ outlineWidth })}
+        />
+        <ColorField
+          label={t("settings.desktopLyrics.outlineColor")}
+          value={style.outlineColor}
+          onChange={(outlineColor) => update({ outlineColor })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.secondLineSize")}
+          valueText={secondLineSizeText}
+          spokenValue={secondLineSizeText}
+          min={SECOND_LINE_SCALE_MIN}
+          max={SECOND_LINE_SCALE_MAX}
+          step={SECOND_LINE_SCALE_STEP}
+          value={style.secondLineScale}
+          onChange={(secondLineScale) => update({ secondLineScale })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.secondLineOpacity")}
+          valueText={secondLineOpacityText}
+          spokenValue={secondLineOpacityText}
+          min={SECOND_LINE_OPACITY_MIN}
+          max={SECOND_LINE_OPACITY_MAX}
+          step={SECOND_LINE_OPACITY_STEP}
+          value={style.secondLineOpacity}
+          onChange={(secondLineOpacity) => update({ secondLineOpacity })}
         />
         <RangeField
           label={t("settings.desktopLyrics.background")}

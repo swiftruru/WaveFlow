@@ -29,9 +29,17 @@ export interface DesktopLyricsStyle {
   textColor: string;
   /** Colour of the sung part of the current line. `#rrggbb`. */
   highlightColor: string;
-  /** Width in px of the dark outline around the glyphs, so light text
-   *  stays readable on a light desktop. `0` draws none (#814). */
+  /** Width in px of the outline around the glyphs, so light text stays
+   *  readable on a light desktop. `0` draws none (#814). */
   outlineWidth: number;
+  /** Colour of that outline, `#rrggbb`. Dark by default, for light text;
+   *  dark or pastel text wants a light one. */
+  outlineColor: string;
+  /** Size of the row under the current line, as a share of that line's. */
+  secondLineScale: number;
+  /** Opacity of the row under the current line, 0 to 1: how far it steps
+   *  back from the line being sung. */
+  secondLineOpacity: number;
   /** Opacity of the panel behind the text, 0–80 %. 0 floats the text on
    *  the desktop with nothing behind it. */
   backgroundOpacity: number;
@@ -59,6 +67,12 @@ export const LETTER_SPACING_STEP = 0.01;
 export const LINE_HEIGHT_MIN = 1;
 export const LINE_HEIGHT_MAX = 2.5;
 export const LINE_HEIGHT_STEP = 0.025;
+export const SECOND_LINE_SCALE_MIN = 0.4;
+export const SECOND_LINE_SCALE_MAX = 1;
+export const SECOND_LINE_SCALE_STEP = 0.01;
+export const SECOND_LINE_OPACITY_MIN = 0.3;
+export const SECOND_LINE_OPACITY_MAX = 1;
+export const SECOND_LINE_OPACITY_STEP = 0.05;
 export const BACKGROUND_OPACITY_MAX = 80;
 export const OUTLINE_WIDTH_MAX = 6;
 
@@ -76,9 +90,15 @@ export const DEFAULT_DESKTOP_LYRICS_STYLE: DesktopLyricsStyle =
  * or two the square's corners stood out from the letter as notches and
  * spikes, which is what made a thick outline look wrong (#814).
  */
-export function desktopLyricsOutline(width: number): string | undefined {
+export function desktopLyricsOutline(
+  width: number,
+  color: string = DEFAULT_DESKTOP_LYRICS_STYLE.outlineColor,
+): string | undefined {
   if (width <= 0) return undefined;
-  const c = "rgba(0,0,0,0.85)";
+  // Not quite opaque, so the outline softens into what is behind it
+  // rather than cutting a hard rim around every letter.
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  const c = `rgba(${r},${g},${b},0.85)`;
   const steps = width <= 1 ? 8 : 16;
   const shadows: string[] = [];
   for (let i = 0; i < steps; i++) {
@@ -97,9 +117,6 @@ export function desktopLyricsOutline(width: number): string | undefined {
  * `p` (#673).
  */
 const CLIP_SAFE_LINE_HEIGHT = 1.375;
-
-/** Size of the row under the current line, relative to that line. */
-export const DESKTOP_LYRICS_SECOND_SCALE = 0.62;
 
 /** The weight of the row under the current line: one step lighter, as
  *  semibold was to bold before the weight was a choice. */
@@ -207,7 +224,7 @@ function endsSpaced(line: HTMLElement): boolean {
 /** What of the style a line's box is made from. */
 type LineStyle = Pick<
   DesktopLyricsStyle,
-  "outlineWidth" | "letterSpacing" | "lineHeight"
+  "outlineWidth" | "outlineColor" | "letterSpacing" | "lineHeight"
 >;
 
 /**
@@ -257,7 +274,7 @@ export function desktopLyricsLineStyle(
     lineHeight: style.lineHeight,
     letterSpacing:
       style.letterSpacing !== 0 ? `${style.letterSpacing}em` : undefined,
-    textShadow: desktopLyricsOutline(style.outlineWidth),
+    textShadow: desktopLyricsOutline(style.outlineWidth, style.outlineColor),
     paddingBlock: tight > 0 ? `calc(${block} + ${tight}em)` : block,
     paddingLeft: wider > 0 ? `calc(${inline} + ${wider}em)` : inline,
     paddingRight: closer > 0 ? `calc(${inline} + ${closer}em)` : inline,
@@ -362,6 +379,21 @@ export function parseStyle(raw: string | null): DesktopLyricsStyle {
       0,
       OUTLINE_WIDTH_MAX,
       legacyOutline,
+    ),
+    outlineColor: color(parsed.outlineColor, d.outlineColor),
+    secondLineScale: clampStep(
+      parsed.secondLineScale,
+      SECOND_LINE_SCALE_MIN,
+      SECOND_LINE_SCALE_MAX,
+      SECOND_LINE_SCALE_STEP,
+      d.secondLineScale,
+    ),
+    secondLineOpacity: clampStep(
+      parsed.secondLineOpacity,
+      SECOND_LINE_OPACITY_MIN,
+      SECOND_LINE_OPACITY_MAX,
+      SECOND_LINE_OPACITY_STEP,
+      d.secondLineOpacity,
     ),
     backgroundOpacity: clamp(
       parsed.backgroundOpacity,
