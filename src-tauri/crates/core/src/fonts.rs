@@ -23,9 +23,13 @@
 
 use std::io::{self, Read, Seek, SeekFrom};
 
+mod classify;
 mod outline;
 
-pub use outline::{outline_text, TextOutline, MAX_OUTLINE_CHARS};
+pub use classify::{Coverage, FontScript, FontShape};
+pub use outline::{
+    outline_text, outline_text_tracked, TextOutline, MAX_OUTLINE_CHARS, MAX_TRACKING,
+};
 
 /// A file holds at most this many faces. The largest collections in the
 /// wild hold a few dozen.
@@ -98,6 +102,10 @@ pub struct FaceInfo {
     pub italic: bool,
     /// The range of the weight axis when the face is variable along it.
     pub weight_axis: Option<(u16, u16)>,
+    /// The writings it has the characters of.
+    pub coverage: Coverage,
+    /// How its strokes end, as far as the file says.
+    pub shape: FontShape,
     /// The bytes [`extract_face`] returns for it.
     pub size: u64,
 }
@@ -316,11 +324,16 @@ fn describe<R: Read + Seek>(
     let localized = names.localized(family_id, &family);
 
     let (mut weight, mut width, mut italic) = (400u16, 5u16, false);
+    let (mut panose, mut family_class) = ([0u8; 10], 0u16);
     if let Some(table) = find(TAG_OS2) {
         let os2 = read_table(reader, table, 64)?;
         if os2.len() >= 8 {
             weight = be_u16(&os2, 4);
             width = be_u16(&os2, 6);
+        }
+        if os2.len() >= 42 {
+            family_class = be_u16(&os2, 30);
+            panose.copy_from_slice(&os2[32..42]);
         }
         if os2.len() >= 64 {
             // Bit 0 is italic, bit 9 oblique: slanted either way.
@@ -343,10 +356,55 @@ fn describe<R: Read + Seek>(
     }
     let style_words = style.to_lowercase();
     italic |= style_words.contains("italic") || style_words.contains("oblique");
+    // 400 is what a font tool leaves when nobody set the weight, and some
+    // families ship a Light, a Regular and a Bold that all say it: the
+    // style's own word is then the only thing that tells them apart. The
+    // same for a weight off the hundreds, where a Thin and an ExtraLight
+    // can share 250.
+    let unset = weight == 400;
+    // Not the old 1 to 9 scale, which is read further down.
+    let odd = weight > 9 && weight % 100 != 0;
+    if unset || odd {
+        match weight_said(&style_words) {
+            // "Regular" beside an odd weight is no better than the weight.
+            Some(400) if odd => {}
+            Some(said) => weight = said,
+            None => {}
+        }
+    }
     let weight_axis = match find(TAG_FVAR) {
         Some(table) => weight_axis(&read_table(reader, table, 64 * 1024)?),
         None => None,
     };
+
+    let found = outline::covers(
+        reader,
+        tables,
+        &[
+            classify::SAMPLE_LATIN,
+            classify::SAMPLE_HANT,
+            classify::SAMPLE_HANS,
+            classify::SAMPLE_KANA,
+            classify::SAMPLE_HANGUL,
+            classify::SAMPLE_BOPOMOFO,
+        ],
+    )?;
+    let coverage = Coverage {
+        latin: found[0],
+        hant: found[1],
+        hans: found[2],
+        kana: found[3],
+        hangul: found[4],
+        bopomofo: found[5],
+    };
+    let mut names_said = vec![family.as_str()];
+    names_said.extend(localized.iter().map(|name| name.name.as_str()));
+    let shape = classify::shape(
+        &names_said,
+        !matches!(coverage.script(), FontScript::Latin | FontScript::Other),
+        &panose,
+        family_class,
+    );
 
     Ok(Some(FaceInfo {
         index,
@@ -362,8 +420,53 @@ fn describe<R: Read + Seek>(
         width: if (1..=9).contains(&width) { width } else { 5 },
         italic,
         weight_axis,
+        coverage,
+        shape,
         size: standalone_size(tables),
     }))
+}
+
+/// The weight a style's name states, `style` in lower case: "Demibold",
+/// "Extra Light Italic", "W6". `None` for a name that states none.
+fn weight_said(style: &str) -> Option<u16> {
+    let joined: String = style
+        .chars()
+        .filter(|ch| !matches!(ch, ' ' | '-' | '_'))
+        .collect();
+    // The longer word first: "extralight" holds "light", "semibold"
+    // holds "bold".
+    const WORDS: &[(&str, u16)] = &[
+        ("hairline", 100),
+        ("thin", 100),
+        ("extralight", 200),
+        ("ultralight", 200),
+        ("semilight", 350),
+        ("demilight", 350),
+        ("light", 300),
+        ("extrabold", 800),
+        ("ultrabold", 800),
+        ("semibold", 600),
+        ("demibold", 600),
+        ("bold", 700),
+        ("heavy", 900),
+        ("black", 900),
+        ("medium", 500),
+        ("regular", 400),
+        ("normal", 400),
+        ("book", 400),
+    ];
+    if let Some((_, weight)) = WORDS.iter().find(|(word, _)| joined.contains(word)) {
+        return Some(*weight);
+    }
+    // "W3" to "W9", the way Japanese families number theirs.
+    let bytes = joined.as_bytes();
+    bytes.windows(2).enumerate().find_map(|(at, pair)| {
+        let alone = bytes
+            .get(at + 2)
+            .map_or(true, |next| !next.is_ascii_digit());
+        (pair[0] == b'w' && (b'1'..=b'9').contains(&pair[1]) && alone)
+            .then(|| u16::from(pair[1] - b'0') * 100)
+    })
 }
 
 /// The first `limit` bytes of `table`, or all of it when it is shorter.

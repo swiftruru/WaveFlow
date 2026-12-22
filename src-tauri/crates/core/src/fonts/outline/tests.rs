@@ -40,7 +40,7 @@ fn hmtx(advances: &[u16]) -> Vec<u8> {
 }
 
 /// A `cmap` of the given subtables: platform, encoding, bytes.
-fn cmap(subtables: &[(u16, u16, Vec<u8>)]) -> Vec<u8> {
+pub(in super::super) fn cmap(subtables: &[(u16, u16, Vec<u8>)]) -> Vec<u8> {
     let mut table = words(&[0, subtables.len() as u16]);
     let mut at = 4 + 8 * subtables.len() as u32;
     for (platform, encoding, bytes) in subtables {
@@ -77,7 +77,7 @@ fn segments(pairs: &[(u16, u16)]) -> Vec<u8> {
 }
 
 /// A format 12 subtable: first character, last character, first glyph.
-fn groups(groups: &[(u32, u32, u32)]) -> Vec<u8> {
+pub(in super::super) fn groups(groups: &[(u32, u32, u32)]) -> Vec<u8> {
     let mut table = words(&[12, 0]);
     table.extend_from_slice(&(16 + 12 * groups.len() as u32).to_be_bytes());
     table.extend_from_slice(&0u32.to_be_bytes());
@@ -408,6 +408,71 @@ fn a_space_the_face_has_no_glyph_for_is_a_gap() {
         "M0 0L100 0L50 -80ZM750 0L750 -10L760 -10L760 0Z"
     );
     assert_eq!(outline.advance, 1050);
+}
+
+#[test]
+fn characters_are_set_apart_by_the_tracking() {
+    // A tenth of an em, 100 units, after each character.
+    let outline = outline_text_tracked(&mut Cursor::new(shapes()), 0, "AB", 100)
+        .expect("a font that reads")
+        .expect("both glyphs");
+    assert_eq!(
+        outline.path,
+        "M0 0L100 0L50 -80ZM600 0L600 -10L610 -10L610 0Z"
+    );
+    assert_eq!(outline.advance, 1000);
+}
+
+#[test]
+fn a_tracking_that_draws_together_never_goes_backwards() {
+    // The most there is, an em: more than either glyph is wide.
+    let outline = outline_text_tracked(&mut Cursor::new(shapes()), 0, "AB", -5000)
+        .expect("a font that reads")
+        .expect("both glyphs");
+    assert_eq!(outline.path, "M0 0L100 0L50 -80ZM0 0L0 -10L10 -10L10 0Z");
+    assert_eq!(outline.advance, 0);
+}
+
+fn covered(bytes: &[u8], samples: &[&str]) -> Vec<bool> {
+    let mut reader = Cursor::new(bytes);
+    let file_len = bytes.len() as u64;
+    let offsets = face_offsets(&mut reader, file_len).expect("a font");
+    let tables = read_directory(&mut reader, offsets[0], file_len).expect("its tables");
+    covers(&mut reader, &tables, samples).expect("a font that reads")
+}
+
+#[test]
+fn a_sample_is_covered_when_every_character_has_a_glyph() {
+    assert_eq!(
+        covered(&shapes(), &["A", "AB", "ABC", "C", ""]),
+        [true, true, false, false, true]
+    );
+}
+
+#[test]
+fn a_character_mapped_to_the_missing_glyph_is_not_covered() {
+    let table = cmap(&[(3, 1, segments(&[(0x41, 1), (0x42, 0)]))]);
+    let bytes = truetype_with(
+        &table,
+        &[Vec::new(), simple(&[TRIANGLE])],
+        &[400, 500],
+        false,
+    );
+    assert_eq!(covered(&bytes, &["A", "B"]), [true, false]);
+}
+
+#[test]
+fn a_face_without_a_readable_character_map_covers_nothing() {
+    let symbol = cmap(&[(3, 0, segments(&[(0x41, 1)]))]);
+    let bytes = truetype_with(
+        &symbol,
+        &[Vec::new(), simple(&[TRIANGLE])],
+        &[400, 500],
+        false,
+    );
+    assert_eq!(covered(&bytes, &["A", "B"]), [false, false]);
+    let none = font(&[(b"head", &head(false))]);
+    assert_eq!(covered(&none, &["A"]), [false]);
 }
 
 #[test]

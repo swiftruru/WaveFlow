@@ -238,6 +238,77 @@ fn weight_width_and_slant_come_from_os2() {
 }
 
 #[test]
+fn a_weight_nobody_set_is_read_from_the_style_name() {
+    let styled = |weight: u16, style: &str| {
+        let names = name_table(&[win(0x0409, 1, "Paper Lantern"), win(0x0409, 2, style)]);
+        faces(&font(&[(b"OS/2", &os2(weight, 5, 0)), (b"name", &names)]))
+            .remove(0)
+            .weight
+    };
+    // A family whose every face says 400.
+    for (style, weight) in [
+        ("Light", 300),
+        ("Regular", 400),
+        ("Bold", 700),
+        ("Demibold", 600),
+        ("Semi Bold", 600),
+        ("Extra Light", 200),
+        ("Ultra-Bold Italic", 800),
+        ("Heavy", 900),
+        ("Medium", 500),
+        ("W6", 600),
+        ("Condensed", 400),
+        ("W12", 400),
+    ] {
+        assert_eq!(styled(400, style), weight, "{style}");
+    }
+    // A weight that was set is believed over the name.
+    assert_eq!(styled(600, "Bold"), 600);
+    assert_eq!(styled(300, "Regular"), 300);
+    // Two faces sharing an odd weight are told apart by their names.
+    assert_eq!(styled(250, "Thin"), 100);
+    assert_eq!(styled(250, "ExtraLight"), 200);
+    assert_eq!(styled(250, "Regular"), 250);
+    // The old scale is not an odd weight.
+    assert_eq!(styled(7, "Light"), 700);
+}
+
+#[test]
+fn a_face_states_the_writings_it_sets_and_how_it_looks() {
+    use super::outline::tests::{cmap, groups};
+    let names = name_table(&[win(0x0409, 1, "Paper Lantern"), win(0x0404, 1, "紙燈黑體")]);
+    let chinese: Vec<(u32, u32, u32)> = "Aaegnz的我你們這麼嗎啊妳體灣裡ㄅㄆㄇ"
+        .chars()
+        .map(|ch| (u32::from(ch), u32::from(ch), 1))
+        .collect();
+    let mut sorted = chinese;
+    sorted.sort_unstable();
+    let table = cmap(&[(3, 10, groups(&sorted))]);
+    let face = faces(&font(&[
+        (b"OS/2", &os2(400, 5, 0)),
+        (b"cmap", &table),
+        (b"name", &names),
+    ]))
+    .remove(0);
+    assert_eq!(
+        face.coverage,
+        Coverage {
+            latin: true,
+            hant: true,
+            bopomofo: true,
+            ..Coverage::default()
+        }
+    );
+    assert_eq!(face.coverage.script(), FontScript::Chinese);
+    assert_eq!(face.shape, FontShape::Sans);
+
+    // No character map: nothing covered, and the name still says the look.
+    let bare = faces(&font(&[(b"name", &names)])).remove(0);
+    assert_eq!(bare.coverage, Coverage::default());
+    assert_eq!(bare.shape, FontShape::Sans);
+}
+
+#[test]
 fn a_font_without_os2_falls_back_on_the_head_table() {
     let names = name_table(&[win(0x0409, 1, "Paper Lantern")]);
     let face = faces(&font(&[(b"head", &head(0b11)), (b"name", &names)])).remove(0);

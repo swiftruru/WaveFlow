@@ -20,6 +20,10 @@
 //! picker, which writes several hundred names each in its own font, asks
 //! [`outline_font_text`] for the shape of the name instead: a path of a
 //! few kilobytes, whatever the size of the file it came from.
+//!
+//! Each family is listed with the writing it sets and how its strokes
+//! end, so the picker can show the Chinese fonts apart from the Latin
+//! ones and the plain ones first.
 
 use std::collections::HashMap;
 use std::fs::File;
@@ -29,7 +33,7 @@ use std::sync::{Arc, Mutex};
 
 use serde::Serialize;
 use walkdir::WalkDir;
-use waveflow_core::fonts::{self, FaceInfo};
+use waveflow_core::fonts::{self, Coverage, FaceInfo, FontScript, FontShape};
 
 use crate::error::{AppError, AppResult};
 
@@ -74,6 +78,15 @@ pub struct FontFamily {
     /// Its names in other languages, for the search and for showing
     /// beside the first.
     pub localized: Vec<FontName>,
+    /// The writing to list it under: `zh`, `ja`, `ko`, `latin` or
+    /// `other`.
+    pub script: &'static str,
+    /// Every writing it has the characters of, among `latin`, `zh-Hant`,
+    /// `zh-Hans`, `ja` and `ko`.
+    pub covers: Vec<&'static str>,
+    /// How its strokes end, as far as the file says: `sans`, `serif`,
+    /// `script` or `unknown`.
+    pub shape: &'static str,
     pub faces: Vec<FontFace>,
 }
 
@@ -206,11 +219,50 @@ fn face_id(path: &Path, index: u32) -> String {
 /// starts with a dot (the system's own interface fonts, which it hides
 /// from every font list), and a face a family already has (the same
 /// style, weight, width and slant, installed twice).
+fn script_name(script: FontScript) -> &'static str {
+    match script {
+        FontScript::Chinese => "zh",
+        FontScript::Japanese => "ja",
+        FontScript::Korean => "ko",
+        FontScript::Latin => "latin",
+        FontScript::Other => "other",
+    }
+}
+
+fn covered(coverage: &Coverage) -> Vec<&'static str> {
+    [
+        (coverage.latin, "latin"),
+        (coverage.hant, "zh-Hant"),
+        (coverage.hans, "zh-Hans"),
+        (coverage.kana, "ja"),
+        (coverage.hangul, "ko"),
+    ]
+    .into_iter()
+    .filter_map(|(has, name)| has.then_some(name))
+    .collect()
+}
+
+fn shape_name(shape: FontShape) -> &'static str {
+    match shape {
+        FontShape::Sans => "sans",
+        FontShape::Serif => "serif",
+        FontShape::Script => "script",
+        FontShape::Unknown => "unknown",
+    }
+}
+
 fn group(found: Vec<(PathBuf, FaceInfo)>) -> FontIndex {
+    /// A face as listed, with what is read off it for the family.
+    struct Listed {
+        face: FontFace,
+        style: String,
+        coverage: Coverage,
+        shape: FontShape,
+    }
     struct Family {
         name: String,
         localized: Vec<FontName>,
-        faces: Vec<(FontFace, String)>,
+        faces: Vec<Listed>,
     }
     let mut families: Vec<Family> = Vec::new();
     let mut by_name: HashMap<String, usize> = HashMap::new();
@@ -239,19 +291,19 @@ fn group(found: Vec<(PathBuf, FaceInfo)>) -> FontIndex {
             }
         }
         let style = face.style.to_lowercase();
-        let known = family.faces.iter().any(|(other, other_style)| {
-            other.weight == face.weight
-                && other.width == face.width
-                && other.italic == face.italic
-                && *other_style == style
+        let known = family.faces.iter().any(|other| {
+            other.face.weight == face.weight
+                && other.face.width == face.width
+                && other.face.italic == face.italic
+                && other.style == style
         });
         if known {
             continue;
         }
         let id = face_id(&path, face.index);
         index.faces.insert(id.clone(), (path, face.index));
-        family.faces.push((
-            FontFace {
+        family.faces.push(Listed {
+            face: FontFace {
                 id,
                 style: face.style,
                 weight: face.weight,
@@ -261,30 +313,51 @@ fn group(found: Vec<(PathBuf, FaceInfo)>) -> FontIndex {
                 size: face.size,
             },
             style,
-        ));
+            coverage: face.coverage,
+            shape: face.shape,
+        });
     }
 
     families.sort_by_cached_key(|family| family.name.to_lowercase());
     index.families = families
         .into_iter()
-        .map(|family| {
-            let mut faces: Vec<FontFace> = family.faces.into_iter().map(|(face, _)| face).collect();
+        .map(|mut family| {
             // Upright before slanted, the normal width before the others,
             // then light to heavy: the order a reader expects. At one
             // weight the regular face comes before a face of ornaments
             // or small capitals, which is not the one to write with.
-            faces.sort_by_key(|face| {
+            family.faces.sort_by_key(|listed| {
                 (
-                    face.italic,
-                    face.width.abs_diff(5),
-                    face.weight,
-                    !face.style.eq_ignore_ascii_case("regular"),
+                    listed.face.italic,
+                    listed.face.width.abs_diff(5),
+                    listed.face.weight,
+                    !listed.face.style.eq_ignore_ascii_case("regular"),
                 )
             });
+            // The family sets what its regular face sets: the nearest to
+            // 400 among the upright ones of normal width, which the order
+            // above puts first. Its look is the first one a face states.
+            let regular = family.faces.iter().min_by_key(|listed| {
+                (
+                    listed.face.italic,
+                    listed.face.width.abs_diff(5),
+                    listed.face.weight.abs_diff(400),
+                )
+            });
+            let coverage = regular.map(|listed| listed.coverage).unwrap_or_default();
+            let shape = family
+                .faces
+                .iter()
+                .map(|listed| listed.shape)
+                .find(|shape| *shape != FontShape::Unknown)
+                .unwrap_or(FontShape::Unknown);
             FontFamily {
                 name: family.name,
                 localized: family.localized,
-                faces,
+                script: script_name(coverage.script()),
+                covers: covered(&coverage),
+                shape: shape_name(shape),
+                faces: family.faces.into_iter().map(|listed| listed.face).collect(),
             }
         })
         .collect();
@@ -341,8 +414,13 @@ pub async fn read_font_face(id: String) -> AppResult<tauri::ipc::Response> {
 
 /// `text` as the face `id` names draws it, or `None` when the face cannot
 /// draw all of it: the caller then writes the text in a font of its own.
+/// `tracking` sets the characters apart, in thousandths of an em.
 #[tauri::command]
-pub async fn outline_font_text(id: String, text: String) -> AppResult<Option<FontOutline>> {
+pub async fn outline_font_text(
+    id: String,
+    text: String,
+    tracking: Option<i32>,
+) -> AppResult<Option<FontOutline>> {
     if text.chars().count() > fonts::MAX_OUTLINE_CHARS {
         return Ok(None);
     }
@@ -354,8 +432,13 @@ pub async fn outline_font_text(id: String, text: String) -> AppResult<Option<Fon
         .ok_or_else(|| AppError::Other("unknown font face".to_string()))?;
     tokio::task::spawn_blocking(move || {
         let file = File::open(path)?;
-        let outline = fonts::outline_text(&mut BufReader::new(file), face, &text)
-            .map_err(|e| AppError::Other(format!("font face could not be read: {e}")))?;
+        let outline = fonts::outline_text_tracked(
+            &mut BufReader::new(file),
+            face,
+            &text,
+            tracking.unwrap_or(0),
+        )
+        .map_err(|e| AppError::Other(format!("font face could not be read: {e}")))?;
         Ok(outline.map(|outline| FontOutline {
             path: outline.path,
             advance: outline.advance,
@@ -380,6 +463,8 @@ mod tests {
             width: 5,
             italic: false,
             weight_axis: None,
+            coverage: Coverage::default(),
+            shape: FontShape::Unknown,
             size: 1024,
         }
     }
@@ -425,6 +510,43 @@ mod tests {
             .map(|face| face.style.as_str())
             .collect();
         assert_eq!(styles, ["Light", "Regular", "Ornaments"]);
+    }
+
+    #[test]
+    fn a_family_is_listed_under_what_its_regular_face_sets() {
+        let mut light = face("Paper Lantern", "Light", 300);
+        light.coverage.latin = true;
+        let mut regular = face("Paper Lantern", "Regular", 400);
+        regular.coverage = Coverage {
+            latin: true,
+            hant: true,
+            bopomofo: true,
+            ..Coverage::default()
+        };
+        let mut bold = face("Paper Lantern", "Bold", 700);
+        bold.shape = FontShape::Sans;
+        let index = group(vec![
+            at("/fonts/a.ttf", light),
+            at("/fonts/b.ttf", regular),
+            at("/fonts/c.ttf", bold),
+        ]);
+        let family = &index.families[0];
+        assert_eq!(family.script, "zh");
+        assert_eq!(family.covers, ["latin", "zh-Hant"]);
+        // The first face that says how it looks speaks for the family.
+        assert_eq!(family.shape, "sans");
+    }
+
+    #[test]
+    fn a_family_that_says_nothing_is_other_and_unknown() {
+        let index = group(vec![at(
+            "/fonts/a.ttf",
+            face("Paper Lantern", "Regular", 400),
+        )]);
+        let family = &index.families[0];
+        assert_eq!(family.script, "other");
+        assert!(family.covers.is_empty());
+        assert_eq!(family.shape, "unknown");
     }
 
     #[test]

@@ -27,6 +27,9 @@ use super::{be_u16, be_u32, face_offsets, read_directory, FontError, Table};
 
 /// A preview is a name, not a paragraph.
 pub const MAX_OUTLINE_CHARS: usize = 64;
+/// The most the characters are set apart or drawn together, in
+/// thousandths of an em.
+pub const MAX_TRACKING: i32 = 1000;
 /// The path of a name in a dense CJK face runs to a few tens of kilobytes.
 const MAX_PATH_BYTES: usize = 256 * 1024;
 /// A `cmap` table, read whole. The largest in the wild are under 1 MiB.
@@ -97,20 +100,69 @@ pub fn outline_text<R: Read + Seek>(
     index: u32,
     text: &str,
 ) -> Result<Option<TextOutline>, FontError> {
+    outline_text_tracked(reader, index, text, 0)
+}
+
+/// [`outline_text`] with the characters set apart: `tracking` is what is
+/// added after each one, in thousandths of an em, as CSS `letter-spacing`
+/// adds it. Kept within [`MAX_TRACKING`] either way.
+pub fn outline_text_tracked<R: Read + Seek>(
+    reader: &mut R,
+    index: u32,
+    text: &str,
+    tracking: i32,
+) -> Result<Option<TextOutline>, FontError> {
     let file_len = reader.seek(SeekFrom::End(0))?;
     let offsets = face_offsets(reader, file_len)?;
     let offset = *offsets
         .get(index as usize)
         .ok_or(FontError::NoSuchFace(index))?;
     let tables = read_directory(reader, offset, file_len)?;
-    match draw(reader, &tables, text) {
+    let tracking = tracking.clamp(-MAX_TRACKING, MAX_TRACKING);
+    match draw(reader, &tables, text, tracking) {
         Ok(outline) => Ok(Some(outline)),
         Err(Stop::Cannot) => Ok(None),
         Err(Stop::Io(err)) => Err(FontError::Io(err)),
     }
 }
 
-fn draw<R: Read + Seek>(reader: &mut R, tables: &[Table], text: &str) -> Draw<TextOutline> {
+/// For each of `samples`, whether the face whose tables are `tables` has
+/// a glyph for every character of it. All `false` for a face whose
+/// character map cannot be read.
+pub(super) fn covers<R: Read + Seek>(
+    reader: &mut R,
+    tables: &[Table],
+    samples: &[&str],
+) -> io::Result<Vec<bool>> {
+    let read = |reader: &mut R| -> Draw<Vec<bool>> {
+        let table = need(tables.iter().find(|table| table.tag == TAG_CMAP))?;
+        if table.length > MAX_CMAP {
+            return Err(Stop::Cannot);
+        }
+        let cmap = read_exact_at(reader, table, 0, table.length as usize)?;
+        let mapping = need(Mapping::choose(&cmap))?;
+        Ok(samples
+            .iter()
+            .map(|sample| {
+                sample
+                    .chars()
+                    .all(|ch| mapping.glyph(&cmap, ch).is_some_and(|glyph| glyph != 0))
+            })
+            .collect())
+    };
+    match read(reader) {
+        Ok(found) => Ok(found),
+        Err(Stop::Cannot) => Ok(vec![false; samples.len()]),
+        Err(Stop::Io(err)) => Err(err),
+    }
+}
+
+fn draw<R: Read + Seek>(
+    reader: &mut R,
+    tables: &[Table],
+    text: &str,
+    tracking: i32,
+) -> Draw<TextOutline> {
     let chars: Vec<char> = text.chars().collect();
     if chars.is_empty() || chars.len() > MAX_OUTLINE_CHARS {
         return Err(Stop::Cannot);
@@ -147,18 +199,23 @@ fn draw<R: Read + Seek>(reader: &mut R, tables: &[Table], text: &str) -> Draw<Te
     let hmtx = find(TAG_HMTX)?;
     let mut placed = Vec::with_capacity(chars.len());
     let mut advance = 0u32;
+    // Rounded to a unit: the pen is in whole units too.
+    let gap = (i64::from(tracking) * i64::from(units_per_em) + 500).div_euclid(1000);
     for ch in chars {
         let glyph = mapping.glyph(&cmap, ch).filter(|glyph| *glyph != 0);
-        match glyph {
+        let width = match glyph {
             Some(glyph) if glyph < glyph_count => {
                 placed.push((glyph, advance));
                 let metric = u32::from(glyph.min(long_metrics - 1)) * 4;
                 let width = read_exact_at(reader, hmtx, metric, 2)?;
-                advance += u32::from(be_u16(&width, 0));
+                u32::from(be_u16(&width, 0))
             }
-            None if ch == ' ' => advance += u32::from(units_per_em) / 4,
+            None if ch == ' ' => u32::from(units_per_em) / 4,
             _ => return Err(Stop::Cannot),
-        }
+        };
+        // A character never ends before it starts, however tight.
+        let next = (i64::from(advance) + i64::from(width) + gap).max(i64::from(advance));
+        advance = u32::try_from(next).map_err(|_| Stop::Cannot)?;
     }
 
     let mut pen = Pen::default();
@@ -1207,4 +1264,4 @@ impl Type2<'_, '_> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;
