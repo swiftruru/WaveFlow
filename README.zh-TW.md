@@ -1,6 +1,10 @@
-# WaveFlow 的非官方 fork
+<!-- markdownlint-disable MD033 MD041 -->
 
-[English](README.md) · **繁體中文**
+<h1 align="center">WaveFlow 的非官方 fork</h1>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>繁體中文</b>
+</p>
 
 > [!IMPORTANT]
 > 這個倉庫是 [**InstaZDLL/WaveFlow**](https://github.com/InstaZDLL/WaveFlow) 的個人、非官方 fork。
@@ -22,6 +26,28 @@
 | `fork-main`（目前這個分支）                                                                   | 以上兩個功能分支，加上這份說明。                                                             |
 
 功能分支從上游的 `main` 切出，並會不定期 rebase 到上游最新版，因此它們的歷史可能被改寫。
+
+## 畫面截圖
+
+<p align="center">
+  <img src="docs/fork/desktop-lyrics-window.jpg" width="730" alt="桌面歌詞視窗：一行圓體中文歌詞，前幾個字隨著演唱填上顏色，下方是一行英文" />
+  <br />
+  <sub>桌面歌詞視窗，使用電腦上安裝的圓體中文字型</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/desktop-lyrics-settings.jpg" width="800" alt="桌面歌詞的設定：文字預覽、樣式組、字型，以及大小、字重、字距、行距與描邊的滑桿" />
+  <br />
+  <sub>設定畫面：即時預覽、樣式組，以及新增的字重、間距與描邊設定</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/font-picker.jpg" width="800" alt="字型選單：建議、中文、日文、韓文、英文與全部的分頁，每個字型家族用自己的字型顯示範例，旁邊是兩行歌詞的預覽" />
+  <br />
+  <sub>字型選單：依文字系統分類，每個字型都有範例字，旁邊即時預覽歌詞</sub>
+</p>
+
+圖中的歌詞是這個 fork 作者自己的創作。截圖取自英文介面；App 本身有繁體中文介面。
 
 ## 目前狀態
 

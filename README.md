@@ -1,8 +1,10 @@
 <!-- markdownlint-disable MD033 MD041 -->
 
-# An unofficial fork of WaveFlow
+<h1 align="center">An unofficial fork of WaveFlow</h1>
 
-**English** · [繁體中文](README.zh-TW.md)
+<p align="center">
+  <b>English</b> · <a href="README.zh-TW.md">繁體中文</a>
+</p>
 
 > [!IMPORTANT]
 > This repository is a personal, unofficial fork of [**InstaZDLL/WaveFlow**](https://github.com/InstaZDLL/WaveFlow).
@@ -24,6 +26,28 @@ Everything here is about the look of the **desktop lyrics** window. The defaults
 | `fork-main` (this branch)                                                                     | The two feature branches, plus this notice.                                                                                                                         |
 
 The feature branches are cut from upstream `main` and rebased onto it from time to time, so their history may be rewritten.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/fork/desktop-lyrics-window.jpg" width="730" alt="The desktop lyrics window: a line in a rounded Chinese font, its first words filled in as they are sung, and an English line under it" />
+  <br />
+  <sub>The desktop lyrics window, in a rounded Chinese font installed on the machine</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/desktop-lyrics-settings.jpg" width="800" alt="The desktop lyrics settings: a preview of the text, the presets, the font, and sliders for size, weight, letter spacing, line spacing and outline" />
+  <br />
+  <sub>The settings, with a preview, the presets, and the new weight, spacing and outline controls</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/font-picker.jpg" width="800" alt="The font picker: tabs for suggested, Chinese, Japanese, Korean, Latin and all fonts, a list where each family shows a sample in its own font, and a preview of two lines of lyrics beside it" />
+  <br />
+  <sub>The font picker: families sorted by writing system, each with a sample, and a live preview of the lyrics</sub>
+</p>
+
+The lyrics in these pictures are the fork author's own.
 
 ## Status
 
