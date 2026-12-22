@@ -3332,6 +3332,16 @@
       "previewSung": "曲に合わせて",
       "previewUnsung": "流れる歌詞",
       "previewNext": "一行ずつ",
+      "font": "フォント",
+      "fontDefault": "デフォルト",
+      "fontMissing": "このフォントはインストールされていません。デフォルトのフォントを使用します。",
+      "fontPicker": {
+        "title": "フォントを選択",
+        "search": "フォントを検索",
+        "empty": "一致するフォントがありません。",
+        "failed": "インストール済みフォントを一覧表示できませんでした。",
+        "defaultHint": "インターフェースのフォント"
+      },
       "fontSize": "文字サイズ",
       "fontWeight": "文字の太さ",
       "letterSpacing": "文字間隔",

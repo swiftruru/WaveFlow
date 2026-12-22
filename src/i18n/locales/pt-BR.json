@@ -3411,6 +3411,16 @@
       "previewSung": "Letra que acompanha",
       "previewUnsung": "a música",
       "previewNext": "uma linha após a outra",
+      "font": "Fonte",
+      "fontDefault": "Padrão",
+      "fontMissing": "Esta fonte não está instalada. A fonte padrão é usada.",
+      "fontPicker": {
+        "title": "Escolher uma fonte",
+        "search": "Buscar fontes",
+        "empty": "Nenhuma fonte corresponde.",
+        "failed": "Não foi possível listar as fontes instaladas.",
+        "defaultHint": "A fonte da interface"
+      },
       "fontSize": "Tamanho do texto",
       "fontWeight": "Espessura do texto",
       "letterSpacing": "Espaçamento entre letras",

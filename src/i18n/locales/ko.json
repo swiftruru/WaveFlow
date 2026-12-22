@@ -3332,6 +3332,16 @@
       "previewSung": "노래를 따라가는",
       "previewUnsung": "가사",
       "previewNext": "한 줄 한 줄",
+      "font": "글꼴",
+      "fontDefault": "기본값",
+      "fontMissing": "이 글꼴은 설치되어 있지 않습니다. 기본 글꼴을 사용합니다.",
+      "fontPicker": {
+        "title": "글꼴 선택",
+        "search": "글꼴 검색",
+        "empty": "일치하는 글꼴이 없습니다.",
+        "failed": "설치된 글꼴 목록을 불러올 수 없습니다.",
+        "defaultHint": "인터페이스 글꼴"
+      },
       "fontSize": "글자 크기",
       "fontWeight": "글자 굵기",
       "letterSpacing": "자간",

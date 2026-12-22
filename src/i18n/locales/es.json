@@ -3406,6 +3406,16 @@
       "previewSung": "Letras que siguen",
       "previewUnsung": "la canción",
       "previewNext": "una línea tras otra",
+      "font": "Fuente",
+      "fontDefault": "Predeterminada",
+      "fontMissing": "Esta fuente no está instalada. Se usa la fuente predeterminada.",
+      "fontPicker": {
+        "title": "Elegir una fuente",
+        "search": "Buscar fuentes",
+        "empty": "Ninguna fuente coincide.",
+        "failed": "No se pudieron listar las fuentes instaladas.",
+        "defaultHint": "La fuente de la interfaz"
+      },
       "fontSize": "Tamaño del texto",
       "fontWeight": "Grosor del texto",
       "letterSpacing": "Espaciado entre letras",

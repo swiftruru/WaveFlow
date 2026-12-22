@@ -1,9 +1,10 @@
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Lock, MessageSquareQuote, RotateCcw } from "lucide-react";
 
 import { ToggleSwitch } from "../../common/ToggleSwitch";
 import { useDesktopLyricsStatus } from "../../../hooks/useDesktopLyricsStatus";
+import { useInstalledFont } from "../../../hooks/useInstalledFont";
 import {
   BACKGROUND_OPACITY_MAX,
   FILL_SOFTNESS_MAX,
@@ -32,7 +33,13 @@ import {
   type DesktopLyricsStyle,
 } from "../../../hooks/useDesktopLyricsStyle";
 import { DesktopLyricsPresets } from "./DesktopLyricsPresets";
-import { ColorField, RangeField, ToggleField } from "./LyricsStyleFields";
+import { FontPickerModal } from "./FontPickerModal";
+import {
+  ColorField,
+  PickerField,
+  RangeField,
+  ToggleField,
+} from "./LyricsStyleFields";
 
 /** The preview's ceiling, in px: the card is narrower than the overlay,
  *  and past this a large size would show less of the line, not more. */
@@ -53,6 +60,17 @@ export function DesktopLyricsCard() {
   const previewSung = t("settings.desktopLyrics.previewSung");
   const previewUnsung = t("settings.desktopLyrics.previewUnsung");
   const previewNext = t("settings.desktopLyrics.previewNext");
+  // The two rows of the preview, in the faces the overlay draws them in.
+  const secondWeight = desktopLyricsSecondWeight(style.fontWeight);
+  // The font in use when the picker opened, while it is open. The preview
+  // lies behind the dialog then, and a face loaded stays in this window's
+  // memory: the fonts tried on the way are not loaded here, only the one
+  // the dialog closes on. The lyrics window follows every one of them.
+  const [fontAtOpen, setFontAtOpen] = useState<string | null>(null);
+  const pickingFont = fontAtOpen !== null;
+  const drawnFamily = fontAtOpen ?? style.fontFamily;
+  const font = useInstalledFont(drawnFamily, style.fontWeight);
+  const secondFont = useInstalledFont(drawnFamily, secondWeight);
   const previewSize = Math.min(style.fontSize, PREVIEW_FONT_SIZE_MAX);
   // Shares of the font size or of the line above; said as percentages,
   // the way the background's opacity is.
@@ -139,7 +157,11 @@ export function DesktopLyricsCard() {
           <PreviewLine
             look={style}
             text={`${previewSung} ${previewUnsung}`}
-            style={{ fontSize: previewSize, fontWeight: style.fontWeight }}
+            style={{
+              fontFamily: font.fontFamily,
+              fontSize: previewSize,
+              fontWeight: style.fontWeight,
+            }}
           >
             {style.fillSoftness > 0 ? (
               // A soft edge has no place between two spans: the line is
@@ -183,8 +205,9 @@ export function DesktopLyricsCard() {
               look={style}
               text={previewNext}
               style={{
+                fontFamily: secondFont.fontFamily ?? font.fontFamily,
                 fontSize: Math.round(previewSize * style.secondLineScale),
-                fontWeight: desktopLyricsSecondWeight(style.fontWeight),
+                fontWeight: secondWeight,
                 color: style.textColor,
                 opacity: style.secondLineOpacity,
               }}
@@ -216,6 +239,17 @@ export function DesktopLyricsCard() {
         <legend className="sr-only">
           {t("settings.organization.groups.desktopLyrics")}
         </legend>
+        <PickerField
+          label={t("settings.desktopLyrics.font")}
+          valueText={
+            style.fontFamily || t("settings.desktopLyrics.fontDefault")
+          }
+          valueStyle={{ fontFamily: font.fontFamily }}
+          note={
+            font.missing ? t("settings.desktopLyrics.fontMissing") : undefined
+          }
+          onOpen={() => setFontAtOpen(style.fontFamily)}
+        />
         <RangeField
           label={t("settings.desktopLyrics.fontSize")}
           valueText={`${style.fontSize}px`}
@@ -351,6 +385,14 @@ export function DesktopLyricsCard() {
         <RotateCcw size={12} aria-hidden="true" />
         {t("settings.desktopLyrics.reset")}
       </button>
+
+      {pickingFont && (
+        <FontPickerModal
+          value={style.fontFamily}
+          onSelect={(fontFamily) => update({ fontFamily })}
+          onClose={() => setFontAtOpen(null)}
+        />
+      )}
     </section>
   );
 }

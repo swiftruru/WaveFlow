@@ -14,6 +14,10 @@ import { SETTINGS } from "../lib/settingsRegistry";
  * Edited in Settings → Appearance, read by the overlay window.
  */
 export interface DesktopLyricsStyle {
+  /** The family the text is drawn in, by the name the installed fonts
+   *  are listed under. Empty for the skin's own font, which also draws
+   *  whatever the chosen one has no glyph for. */
+  fontFamily: string;
   /** Font size of the current line, in px. The next line is smaller. */
   fontSize: number;
   /** CSS weight of the current line, 100 to 900. The line under it is one
@@ -59,6 +63,8 @@ export interface DesktopLyricsStyle {
   showProgress: boolean;
 }
 
+/** Longer than any family name read from a font file. */
+export const FONT_FAMILY_MAX_LENGTH = 128;
 export const FONT_SIZE_MIN = 20;
 export const FONT_SIZE_MAX = 72;
 export const FONT_WEIGHT_MIN = 100;
@@ -91,6 +97,7 @@ export const DEFAULT_DESKTOP_LYRICS_STYLE: DesktopLyricsStyle =
  * behaviour as they were.
  */
 export const DESKTOP_LYRICS_LOOK_FIELDS = [
+  "fontFamily",
   "fontSize",
   "fontWeight",
   "letterSpacing",
@@ -380,6 +387,16 @@ function clampStep(
   return Number(Math.min(max, Math.max(min, snapped)).toFixed(3));
 }
 
+/** A family name as stored: text of a sane length with no control
+ *  character. It is only ever looked up among the installed families,
+ *  never written into a style sheet, so nothing else needs refusing. */
+function familyName(v: unknown, fallback: string) {
+  if (typeof v !== "string") return fallback;
+  const name = v.trim();
+  const control = [...name].some((c) => c < " " || c === "\u007f");
+  return name.length <= FONT_FAMILY_MAX_LENGTH && !control ? name : fallback;
+}
+
 /** Field by field, so one bad value (a hand-edited row, a future build's
  *  shape) costs that field its default rather than the whole style. */
 export function parseStyle(raw: string | null): DesktopLyricsStyle {
@@ -401,6 +418,7 @@ export function parseStyle(raw: string | null): DesktopLyricsStyle {
   // then keeps its choice, off as no outline and on as the default width.
   const legacyOutline = parsed.outline === false ? 0 : d.outlineWidth;
   return {
+    fontFamily: familyName(parsed.fontFamily, d.fontFamily),
     fontSize: clamp(parsed.fontSize, FONT_SIZE_MIN, FONT_SIZE_MAX, d.fontSize),
     fontWeight: clampStep(
       parsed.fontWeight,

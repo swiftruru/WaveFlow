@@ -3332,6 +3332,16 @@
       "previewSung": "Lirik mengikuti",
       "previewUnsung": "lagu",
       "previewNext": "baris demi baris",
+      "font": "Font",
+      "fontDefault": "Bawaan",
+      "fontMissing": "Font ini tidak terpasang. Font bawaan digunakan.",
+      "fontPicker": {
+        "title": "Pilih font",
+        "search": "Cari font",
+        "empty": "Tidak ada font yang cocok.",
+        "failed": "Font yang terpasang tidak dapat ditampilkan.",
+        "defaultHint": "Font antarmuka"
+      },
       "fontSize": "Ukuran teks",
       "fontWeight": "Ketebalan teks",
       "letterSpacing": "Jarak antarhuruf",

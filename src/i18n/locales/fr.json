@@ -3406,6 +3406,16 @@
       "previewSung": "Des paroles qui suivent",
       "previewUnsung": "la chanson",
       "previewNext": "une ligne après l'autre",
+      "font": "Police",
+      "fontDefault": "Par défaut",
+      "fontMissing": "Cette police n'est pas installée. La police par défaut est utilisée.",
+      "fontPicker": {
+        "title": "Choisir une police",
+        "search": "Rechercher une police",
+        "empty": "Aucune police ne correspond.",
+        "failed": "Impossible de lister les polices installées.",
+        "defaultHint": "La police de l'interface"
+      },
       "fontSize": "Taille du texte",
       "fontWeight": "Graisse du texte",
       "letterSpacing": "Espacement des lettres",

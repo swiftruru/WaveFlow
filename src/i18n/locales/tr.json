@@ -3335,6 +3335,16 @@
       "previewSung": "Şarkıyı izleyen",
       "previewUnsung": "sözler",
       "previewNext": "satır satır",
+      "font": "Yazı tipi",
+      "fontDefault": "Varsayılan",
+      "fontMissing": "Bu yazı tipi yüklü değil. Varsayılan yazı tipi kullanılıyor.",
+      "fontPicker": {
+        "title": "Yazı tipi seç",
+        "search": "Yazı tiplerinde ara",
+        "empty": "Eşleşen yazı tipi yok.",
+        "failed": "Yüklü yazı tipleri listelenemedi.",
+        "defaultHint": "Arayüzün yazı tipi"
+      },
       "fontSize": "Metin boyutu",
       "fontWeight": "Metin kalınlığı",
       "letterSpacing": "Harf aralığı",

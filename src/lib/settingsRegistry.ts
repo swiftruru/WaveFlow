@@ -718,12 +718,13 @@ export const SETTINGS = {
     null,
     "settings.lyricsHighlightColor.title",
   ),
-  /** One JSON row, sixteen controls; each control that differs counts. */
+  /** One JSON row, seventeen controls; each control that differs counts. */
   "ui.desktop_lyrics_style": setting<DesktopLyricsStyle>(
     "media",
     "profile",
     "json",
     {
+      fontFamily: "",
       fontSize: 36,
       fontWeight: 700,
       letterSpacing: 0,

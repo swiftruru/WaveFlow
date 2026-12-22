@@ -3407,6 +3407,16 @@
       "previewSung": "Letra que segue",
       "previewUnsung": "a música",
       "previewNext": "uma linha após a outra",
+      "font": "Tipo de letra",
+      "fontDefault": "Predefinido",
+      "fontMissing": "Este tipo de letra não está instalado. É usado o predefinido.",
+      "fontPicker": {
+        "title": "Escolher um tipo de letra",
+        "search": "Procurar tipos de letra",
+        "empty": "Nenhum tipo de letra corresponde.",
+        "failed": "Não foi possível listar os tipos de letra instalados.",
+        "defaultHint": "O tipo de letra da interface"
+      },
       "fontSize": "Tamanho do texto",
       "fontWeight": "Espessura do texto",
       "letterSpacing": "Espaçamento entre letras",

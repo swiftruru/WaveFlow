@@ -3332,6 +3332,16 @@
       "previewSung": "跟随歌曲的",
       "previewUnsung": "歌词",
       "previewNext": "一行接着一行",
+      "font": "字体",
+      "fontDefault": "默认",
+      "fontMissing": "未安装此字体，改用默认字体。",
+      "fontPicker": {
+        "title": "选择字体",
+        "search": "搜索字体",
+        "empty": "没有匹配的字体。",
+        "failed": "无法列出已安装的字体。",
+        "defaultHint": "界面字体"
+      },
       "fontSize": "文字大小",
       "fontWeight": "文字粗细",
       "letterSpacing": "字间距",

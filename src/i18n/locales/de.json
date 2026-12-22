@@ -3335,6 +3335,16 @@
       "previewSung": "Songtext, der dem Lied",
       "previewUnsung": "folgt",
       "previewNext": "Zeile für Zeile",
+      "font": "Schriftart",
+      "fontDefault": "Standard",
+      "fontMissing": "Diese Schriftart ist nicht installiert. Die Standardschrift wird verwendet.",
+      "fontPicker": {
+        "title": "Schriftart auswählen",
+        "search": "Schriftarten suchen",
+        "empty": "Keine passende Schriftart.",
+        "failed": "Die installierten Schriftarten konnten nicht aufgelistet werden.",
+        "defaultHint": "Die Schrift der Oberfläche"
+      },
       "fontSize": "Textgröße",
       "fontWeight": "Schriftstärke",
       "letterSpacing": "Zeichenabstand",

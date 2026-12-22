@@ -3409,6 +3409,16 @@
       "previewSung": "Testi che seguono",
       "previewUnsung": "la canzone",
       "previewNext": "una riga dopo l'altra",
+      "font": "Carattere",
+      "fontDefault": "Predefinito",
+      "fontMissing": "Questo carattere non è installato. Viene usato quello predefinito.",
+      "fontPicker": {
+        "title": "Scegli un carattere",
+        "search": "Cerca caratteri",
+        "empty": "Nessun carattere corrisponde.",
+        "failed": "Impossibile elencare i caratteri installati.",
+        "defaultHint": "Il carattere dell'interfaccia"
+      },
       "fontSize": "Dimensione del testo",
       "fontWeight": "Spessore del testo",
       "letterSpacing": "Spaziatura tra le lettere",

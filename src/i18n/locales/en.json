@@ -3335,6 +3335,16 @@
       "previewSung": "Lyrics that follow",
       "previewUnsung": "the song",
       "previewNext": "one line after another",
+      "font": "Font",
+      "fontDefault": "Default",
+      "fontMissing": "This font is not installed. The default font is used.",
+      "fontPicker": {
+        "title": "Choose a font",
+        "search": "Search fonts",
+        "empty": "No font matches.",
+        "failed": "The installed fonts could not be listed.",
+        "defaultHint": "The interface font"
+      },
       "fontSize": "Text size",
       "fontWeight": "Text weight",
       "letterSpacing": "Letter spacing",

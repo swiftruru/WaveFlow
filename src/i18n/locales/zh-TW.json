@@ -3332,6 +3332,16 @@
       "previewSung": "跟著歌曲的",
       "previewUnsung": "歌詞",
       "previewNext": "一行接著一行",
+      "font": "字型",
+      "fontDefault": "預設",
+      "fontMissing": "未安裝此字型，改用預設字型。",
+      "fontPicker": {
+        "title": "選擇字型",
+        "search": "搜尋字型",
+        "empty": "沒有符合的字型。",
+        "failed": "無法列出已安裝的字型。",
+        "defaultHint": "介面字型"
+      },
       "fontSize": "文字大小",
       "fontWeight": "文字粗細",
       "letterSpacing": "字距",

@@ -22,6 +22,7 @@ import {
   type DesktopLyricsStyle,
 } from "../../hooks/useDesktopLyricsStyle";
 import { useDesktopLyricsStatus } from "../../hooks/useDesktopLyricsStatus";
+import { useInstalledFont } from "../../hooks/useInstalledFont";
 import {
   closeDesktopLyrics,
   setDesktopLyricsBounds,
@@ -112,6 +113,12 @@ export function DesktopLyrics() {
   const { currentTrack, playbackState, durationMs } = usePlayer();
   const { lrcLines, isSynced, activeIndex, activeWordIndex } = useTrackLyrics();
   const { style } = useDesktopLyricsStyle();
+  // The two rows differ in weight, and in a family made of one file per
+  // weight that is two faces. A variable family answers both with one.
+  const secondWeight = desktopLyricsSecondWeight(style.fontWeight);
+  const { fontFamily } = useInstalledFont(style.fontFamily, style.fontWeight);
+  const secondFont = useInstalledFont(style.fontFamily, secondWeight);
+  const secondFontFamily = secondFont.fontFamily ?? fontFamily;
   const { status, setLocked } = useDesktopLyricsStatus();
   const [hovered, setHovered] = useState(false);
   const [focusedWithin, setFocusedWithin] = useState(false);
@@ -157,8 +164,9 @@ export function DesktopLyrics() {
   }
 
   // What changes a line's natural width besides its text, so it is
-  // measured again.
-  const fitStyle = `${style.outlineWidth}:${style.letterSpacing}:${style.fontWeight}`;
+  // measured again. The font is among them once its face has loaded,
+  // which no event on `document.fonts` reports for a face built here.
+  const fitStyle = `${style.outlineWidth}:${style.letterSpacing}:${style.fontWeight}:${fontFamily ?? ""}:${secondFontFamily ?? ""}`;
   // Focus counts as much as the pointer: the buttons are reachable from
   // the keyboard, and a frame that only appears under the mouse would
   // leave a keyboard user tabbing through controls they cannot see.
@@ -277,6 +285,7 @@ export function DesktopLyrics() {
           look={style}
           className={LINE_CLASS}
           style={{
+            fontFamily,
             fontWeight: style.fontWeight,
             color: activeLine?.words?.length
               ? "var(--dl-text)"
@@ -294,7 +303,8 @@ export function DesktopLyrics() {
             look={style}
             className={LINE_CLASS}
             style={{
-              fontWeight: desktopLyricsSecondWeight(style.fontWeight),
+              fontFamily: secondFontFamily,
+              fontWeight: secondWeight,
               color: "var(--dl-text)",
               opacity: style.secondLineOpacity,
             }}

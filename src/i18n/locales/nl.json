@@ -3335,6 +3335,16 @@
       "previewSung": "Songtekst die het nummer",
       "previewUnsung": "volgt",
       "previewNext": "regel na regel",
+      "font": "Lettertype",
+      "fontDefault": "Standaard",
+      "fontMissing": "Dit lettertype is niet geïnstalleerd. Het standaardlettertype wordt gebruikt.",
+      "fontPicker": {
+        "title": "Kies een lettertype",
+        "search": "Lettertypen zoeken",
+        "empty": "Geen lettertype gevonden.",
+        "failed": "De geïnstalleerde lettertypen konden niet worden opgehaald.",
+        "defaultHint": "Het lettertype van de interface"
+      },
       "fontSize": "Tekstgrootte",
       "fontWeight": "Tekstdikte",
       "letterSpacing": "Letterafstand",

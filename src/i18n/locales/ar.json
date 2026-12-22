@@ -3576,6 +3576,16 @@
       "previewSung": "كلمات تتبع",
       "previewUnsung": "الأغنية",
       "previewNext": "سطرًا بعد سطر",
+      "font": "الخط",
+      "fontDefault": "الافتراضي",
+      "fontMissing": "هذا الخط غير مثبّت. يُستخدم الخط الافتراضي.",
+      "fontPicker": {
+        "title": "اختيار خط",
+        "search": "البحث في الخطوط",
+        "empty": "لا يوجد خط مطابق.",
+        "failed": "تعذّر عرض الخطوط المثبّتة.",
+        "defaultHint": "خط الواجهة"
+      },
       "fontSize": "حجم النص",
       "fontWeight": "سماكة النص",
       "letterSpacing": "تباعد الأحرف",
