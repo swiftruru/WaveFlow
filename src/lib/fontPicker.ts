@@ -228,27 +228,30 @@ export function fontSample(
 /**
  * Two lines to preview `family` with, the way a lyrics window shows a
  * line and the one under it: one in the family's own writing and one in
- * English, since lyrics mix the two. Made up for the purpose, like the
- * preview in Settings.
+ * English, since lyrics mix the two.
+ *
+ * The Chinese and the English are two lines of an original song by the
+ * author of this picker, given for this use; the Japanese and the Korean
+ * say the same as the Chinese.
  */
 export function fontDemoLines(
   family: FontFamily | null,
   form: "zh-Hant" | "zh-Hans" | null,
 ): [string, string] {
-  const english = "Paper lanterns drift along the bay";
+  const english = "Everyone deserves to shine";
   switch (family?.script) {
     case "zh":
       return [
         chineseOf(family, form) === "zh-Hans"
-          ? "纸灯笼沿着港湾慢慢漂"
-          : "紙燈籠沿著港灣慢慢漂",
+          ? "每一种模样　都有它的光芒"
+          : "每一種模樣　都有它的光芒",
         english,
       ];
     case "ja":
-      return ["紙の灯りが港に流れる", english];
+      return ["どんな姿にも　それぞれの輝き", english];
     case "ko":
-      return ["종이 등불이 항구를 따라 흘러요", english];
+      return ["모든 모습에는 저마다의 빛이 있어", english];
     default:
-      return [english, "and the tide carries them home"];
+      return [english, "Including you"];
   }
 }

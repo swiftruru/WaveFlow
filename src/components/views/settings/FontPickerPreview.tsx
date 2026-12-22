@@ -21,6 +21,8 @@ const PREVIEW_DELAY_MS = 120;
 const BASELINE = 0.82;
 /** The share of the first line shown as sung. */
 const SUNG = 0.62;
+/** The share of the pane's width a line in the interface font may take, in percent. */
+const FALLBACK_WIDTH = 90;
 
 /** What the preview draws: a family's two lines, once both are known. */
 interface Drawn {
@@ -115,7 +117,7 @@ export function FontPickerPreview({
           floats over whatever is on the desktop. */}
       <div
         aria-hidden="true"
-        className="flex min-h-32 flex-1 items-center justify-center overflow-hidden bg-zinc-800 bg-[linear-gradient(135deg,#3f3f46,#18181b)] px-4 py-5 text-center"
+        className="flex min-h-32 flex-1 items-center justify-center overflow-hidden bg-zinc-800 bg-[linear-gradient(135deg,#3f3f46,#18181b)] px-4 py-5 text-center [container-type:inline-size]"
       >
         {shown && (
           <div
@@ -139,6 +141,7 @@ export function FontPickerPreview({
               weight={secondWeight}
               look={look}
               opacity={look.secondLineOpacity}
+              lead={{ text: shown.lines[0], size }}
             />
           </div>
         )}
@@ -187,6 +190,20 @@ function rgba(color: string, alpha: number): string {
  * line and what the lyrics window falls back on for a font that lacks
  * the characters.
  */
+/**
+ * How wide `text` is in ems, near enough to keep a line the interface
+ * font writes inside the pane: a full-width character is an em, a Latin
+ * letter a little over half of one.
+ */
+function roughEms(text: string, spacing: number): number {
+  let ems = 0;
+  for (const char of text) {
+    const wide = (char.codePointAt(0) ?? 0) > 0x2e7f;
+    ems += (wide ? 1 : char === " " ? 0.3 : 0.55) + Math.max(0, spacing);
+  }
+  return Math.max(1, ems);
+}
+
 function PreviewLine({
   text,
   outline,
@@ -195,6 +212,7 @@ function PreviewLine({
   look,
   sung = false,
   opacity,
+  lead,
 }: {
   text: string;
   outline: FontTextOutline | null;
@@ -204,18 +222,29 @@ function PreviewLine({
   /** Whether the line is the one being sung, filled part of the way. */
   sung?: boolean;
   opacity?: number;
+  /** The line above and its size: this one keeps its share of it. */
+  lead?: { text: string; size: number };
 }) {
   // An id the page can point at from `url(#…)`.
   const gradient = `wf-font-preview-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
 
   if (!outline) {
     const cut = Math.round(text.length * SUNG);
+    // A drawn line shrinks to the pane as a picture does. This one is
+    // text, so its size is capped by the pane's width over its length,
+    // and a second line by what that leaves the first, to stay under it.
+    const room = (line: string) =>
+      FALLBACK_WIDTH / roughEms(line, look.letterSpacing);
+    const fit = Math.min(
+      room(text),
+      lead ? (room(lead.text) * size) / lead.size : Infinity,
+    ).toFixed(2);
     return (
       <p
         className="truncate"
         style={{
           ...desktopLyricsLineStyle(look),
-          fontSize: size,
+          fontSize: `min(${size}px, ${fit}cqw)`,
           fontWeight: weight,
           color: look.textColor,
           opacity,
