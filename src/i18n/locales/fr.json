@@ -3416,6 +3416,8 @@
       "outline": "Contour",
       "outlineColor": "Couleur du contour",
       "outlineNone": "Aucun",
+      "fillSoftness": "Douceur du remplissage",
+      "fillSharp": "Net",
       "secondLineSize": "Taille de la seconde ligne",
       "secondLineOpacity": "Opacité de la seconde ligne",
       "showTranslation": "Afficher la traduction",

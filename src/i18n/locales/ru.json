@@ -3487,6 +3487,8 @@
       "outline": "Обводка",
       "outlineColor": "Цвет обводки",
       "outlineNone": "Нет",
+      "fillSoftness": "Мягкость заливки",
+      "fillSharp": "Чёткая",
       "secondLineSize": "Размер второй строки",
       "secondLineOpacity": "Непрозрачность второй строки",
       "showTranslation": "Показывать перевод",

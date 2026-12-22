@@ -614,6 +614,7 @@ const DESKTOP_LYRICS_FIELD_LABELS: Record<keyof DesktopLyricsStyle, string> = {
   outlineColor: "settings.desktopLyrics.outlineColor",
   secondLineScale: "settings.desktopLyrics.secondLineSize",
   secondLineOpacity: "settings.desktopLyrics.secondLineOpacity",
+  fillSoftness: "settings.desktopLyrics.fillSoftness",
   showTranslation: "settings.desktopLyrics.showTranslation",
   showNextLine: "settings.desktopLyrics.showNextLine",
   showProgress: "settings.desktopLyrics.showProgress",

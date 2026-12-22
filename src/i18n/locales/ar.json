@@ -3586,6 +3586,8 @@
       "outline": "حدود النص",
       "outlineColor": "لون حدود النص",
       "outlineNone": "بلا",
+      "fillSoftness": "نعومة التعبئة",
+      "fillSharp": "حادّ",
       "secondLineSize": "حجم السطر الثاني",
       "secondLineOpacity": "عتامة السطر الثاني",
       "showTranslation": "عرض الترجمة",

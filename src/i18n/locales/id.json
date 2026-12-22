@@ -3342,6 +3342,8 @@
       "outline": "Garis tepi",
       "outlineColor": "Warna garis tepi",
       "outlineNone": "Tidak ada",
+      "fillSoftness": "Kelembutan isian",
+      "fillSharp": "Tajam",
       "secondLineSize": "Ukuran baris kedua",
       "secondLineOpacity": "Opasitas baris kedua",
       "showTranslation": "Tampilkan terjemahan",

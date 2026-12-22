@@ -129,7 +129,12 @@ export function DesktopLyrics() {
   let second: string | null = null;
   let first: ReactNode;
   if (activeLine) {
-    first = renderLine(activeLine, activeWordIndex, wordFillRef);
+    first = renderLine(
+      activeLine,
+      activeWordIndex,
+      wordFillRef,
+      style.fillSoftness > 0,
+    );
     // The row under the line: its translation, or — unless that preview
     // is turned off (#735) — the next line. A line the LRC stamped with
     // this one (#821) is its translation as far as the file is concerned;
@@ -177,6 +182,9 @@ export function DesktopLyrics() {
     backgroundColor: `rgba(0, 0, 0, ${background / 100})`,
     "--dl-text": style.textColor,
     "--dl-highlight": style.highlightColor,
+    // In em, so it is read against the line it lands on: a fade as wide
+    // at 20 px as at 72 would swallow the small one.
+    "--kw-soft": `${style.fillSoftness}em`,
   } as CSSProperties;
 
   return (
@@ -453,12 +461,14 @@ function FitLine({
  * The current line, word by word when it is word-timed: words already
  * sung take the highlight colour, the one being sung fills across, the
  * rest keep the text colour. Same two-layer technique as the immersive
- * column (`.karaoke-word` in `app.css`).
+ * column (`.karaoke-word` in `app.css`); `soft` fades the fill's edge out
+ * rather than cutting it.
  */
 function renderLine(
   line: LyricsLine,
   activeWordIndex: number,
   wordFillRef: (el: HTMLElement | null) => void,
+  soft: boolean,
 ) {
   if (!line.words || line.words.length === 0) return line.text || " ";
   const separators = wordSeparators(line.words);
@@ -475,7 +485,11 @@ function renderLine(
             <span
               ref={wordFillRef}
               aria-hidden="true"
-              className="karaoke-word__fill"
+              className={
+                soft
+                  ? "karaoke-word__fill karaoke-word__fill--soft"
+                  : "karaoke-word__fill"
+              }
               style={{ color: "var(--dl-highlight)" }}
             >
               {word.text}

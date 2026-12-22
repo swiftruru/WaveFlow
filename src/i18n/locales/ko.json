@@ -3342,6 +3342,8 @@
       "outline": "외곽선",
       "outlineColor": "외곽선 색상",
       "outlineNone": "없음",
+      "fillSoftness": "채움 부드러움",
+      "fillSharp": "선명하게",
       "secondLineSize": "둘째 줄 크기",
       "secondLineOpacity": "둘째 줄 불투명도",
       "showTranslation": "번역 표시",

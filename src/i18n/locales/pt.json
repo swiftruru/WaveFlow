@@ -3417,6 +3417,8 @@
       "outline": "Contorno",
       "outlineColor": "Cor do contorno",
       "outlineNone": "Nenhum",
+      "fillSoftness": "Suavidade do preenchimento",
+      "fillSharp": "Nítido",
       "secondLineSize": "Tamanho da segunda linha",
       "secondLineOpacity": "Opacidade da segunda linha",
       "showTranslation": "Mostrar tradução",

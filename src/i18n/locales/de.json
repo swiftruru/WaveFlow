@@ -3345,6 +3345,8 @@
       "outline": "Kontur",
       "outlineColor": "Konturfarbe",
       "outlineNone": "Keine",
+      "fillSoftness": "Weichheit der Füllung",
+      "fillSharp": "Scharf",
       "secondLineSize": "Größe der zweiten Zeile",
       "secondLineOpacity": "Deckkraft der zweiten Zeile",
       "showTranslation": "Übersetzung anzeigen",

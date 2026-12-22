@@ -3342,6 +3342,8 @@
       "outline": "描邊",
       "outlineColor": "描邊顏色",
       "outlineNone": "無",
+      "fillSoftness": "填色柔和度",
+      "fillSharp": "銳利",
       "secondLineSize": "第二行大小",
       "secondLineOpacity": "第二行不透明度",
       "showTranslation": "顯示翻譯",

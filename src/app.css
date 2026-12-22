@@ -649,6 +649,40 @@ html.mini-player-window #root {
   clip-path: inset(-0.6em 0 -0.6em calc(100% - var(--kw-fill, 0%)));
 }
 
+/* A soft edge (the desktop lyrics' `fillSoftness`): the fill fades out
+   over `--kw-soft` instead of stopping on a line. A mask, since a clip
+   has no partial state.
+
+   The mask is one gradient, wider than the word by the word's width plus
+   the fade: opaque over its first part, the fade in its middle, clear
+   over its last. `--kw-fill` slides it rather than redrawing it, so the
+   fade is wholly before the word at 0 % and wholly past it at 100 %: no
+   glow on a word not yet begun, no pale end on one just finished, which a
+   fade centred on the edge would leave at both. A percentage position is
+   a share of what the image overflows the box by, the word's width plus
+   the fade, which is exactly the travel. */
+.karaoke-word__fill--soft {
+  clip-path: none;
+  mask-image: linear-gradient(
+    to right,
+    #000 calc(50% - var(--kw-soft) / 2),
+    transparent calc(50% + var(--kw-soft) / 2)
+  );
+  mask-size: calc(200% + var(--kw-soft)) 100%;
+  mask-repeat: no-repeat;
+  mask-position: calc(100% - var(--kw-fill, 0%)) 0;
+}
+
+.karaoke-word__fill--soft[data-kw-dir="rtl"] {
+  clip-path: none;
+  mask-image: linear-gradient(
+    to left,
+    #000 calc(50% - var(--kw-soft) / 2),
+    transparent calc(50% + var(--kw-soft) / 2)
+  );
+  mask-position: var(--kw-fill, 0%) 0;
+}
+
 /* In the desktop lyrics window a row can be shorter than its glyphs (a
    line spacing under 1.375). The line gives the missing height back as
    padding (`desktopLyricsLineStyle`), but the fill is clipped at the
@@ -656,12 +690,21 @@ html.mini-player-window #root {
    bottom of `g`, `y` and `p` while the base layer under it still drew
    them. Room above and below, as for a held note; the sides stay the
    fill's own. */
-.desktop-lyrics-line .karaoke-word__fill {
+.desktop-lyrics-line .karaoke-word__fill:not(.karaoke-word__fill--soft) {
   clip-path: inset(-0.6em calc(100% - var(--kw-fill, 0%)) -0.6em 0);
 }
 
-.desktop-lyrics-line .karaoke-word__fill[data-kw-dir="rtl"] {
+.desktop-lyrics-line
+  .karaoke-word__fill:not(.karaoke-word__fill--soft)[data-kw-dir="rtl"] {
   clip-path: inset(-0.6em 0 -0.6em calc(100% - var(--kw-fill, 0%)));
+}
+
+/* A soft edge is a mask, and a mask stops at the fill's box as a clip
+   does. The box itself is made taller by as much, and padded by as much,
+   so the text in it stays where it was. */
+.desktop-lyrics-line .karaoke-word__fill--soft {
+  inset-block: -0.6em;
+  padding-block: 0.6em;
 }
 
 /* A reading under a lyrics line (its romanization, translation, backing

@@ -6,6 +6,8 @@ import { ToggleSwitch } from "../../common/ToggleSwitch";
 import { useDesktopLyricsStatus } from "../../../hooks/useDesktopLyricsStatus";
 import {
   BACKGROUND_OPACITY_MAX,
+  FILL_SOFTNESS_MAX,
+  FILL_SOFTNESS_STEP,
   FONT_SIZE_MAX,
   FONT_SIZE_MIN,
   FONT_WEIGHT_MAX,
@@ -44,7 +46,7 @@ const PREVIEW_FONT_SIZE_MAX = 40;
  * that can lock it must be a place that can unlock it.
  */
 export function DesktopLyricsCard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { status, known, toggleOpen, setLocked } = useDesktopLyricsStatus();
   const { style, ready, update, reset } = useDesktopLyricsStyle();
   const previewSung = t("settings.desktopLyrics.previewSung");
@@ -57,6 +59,10 @@ export function DesktopLyricsCard() {
   const letterSpacingText = percent(style.letterSpacing);
   const secondLineSizeText = percent(style.secondLineScale);
   const secondLineOpacityText = percent(style.secondLineOpacity);
+  const fillSoftnessText =
+    style.fillSoftness === 0
+      ? t("settings.desktopLyrics.fillSharp")
+      : percent(style.fillSoftness);
 
   return (
     <section
@@ -134,8 +140,38 @@ export function DesktopLyricsCard() {
             text={`${previewSung} ${previewUnsung}`}
             style={{ fontSize: previewSize, fontWeight: style.fontWeight }}
           >
-            <span style={{ color: style.highlightColor }}>{previewSung}</span>{" "}
-            <span style={{ color: style.textColor }}>{previewUnsung}</span>
+            {style.fillSoftness > 0 ? (
+              // A soft edge has no place between two spans: the line is
+              // drawn the way the overlay draws a word, the sung colour
+              // over the other and masked, stopped part of the way.
+              <span className="karaoke-word">
+                <span style={{ color: style.textColor }}>
+                  {previewSung} {previewUnsung}
+                </span>
+                <span
+                  className="karaoke-word__fill karaoke-word__fill--soft"
+                  data-kw-dir={i18n.dir()}
+                  style={
+                    {
+                      color: style.highlightColor,
+                      "--kw-fill": "68%",
+                      "--kw-soft": `${style.fillSoftness}em`,
+                    } as CSSProperties
+                  }
+                >
+                  {previewSung} {previewUnsung}
+                </span>
+              </span>
+            ) : (
+              <>
+                <span style={{ color: style.highlightColor }}>
+                  {previewSung}
+                </span>{" "}
+                <span style={{ color: style.textColor }}>
+                  {previewUnsung}
+                </span>
+              </>
+            )}
           </PreviewLine>
           {/* The row under the line, as the overlay draws it: the line
               spacing is the distance between the two, and one row alone
@@ -239,6 +275,16 @@ export function DesktopLyricsCard() {
           onChange={(outlineColor) => update({ outlineColor })}
         />
         <RangeField
+          label={t("settings.desktopLyrics.fillSoftness")}
+          valueText={fillSoftnessText}
+          spokenValue={fillSoftnessText}
+          min={0}
+          max={FILL_SOFTNESS_MAX}
+          step={FILL_SOFTNESS_STEP}
+          value={style.fillSoftness}
+          onChange={(fillSoftness) => update({ fillSoftness })}
+        />
+        <RangeField
           label={t("settings.desktopLyrics.secondLineSize")}
           valueText={secondLineSizeText}
           spokenValue={secondLineSizeText}
@@ -303,7 +349,9 @@ export function DesktopLyricsCard() {
 }
 
 /** A row of the preview, boxed as the overlay boxes its own: the balance
- *  for the letter spacing is read off the row once it is laid out. */
+ *  for the letter spacing is read off the row once it is laid out. It
+ *  carries the overlay's line class, so the sung colour's fill is given
+ *  the same room here as there (`.desktop-lyrics-line` in `app.css`). */
 function PreviewLine({
   look,
   text,
@@ -318,7 +366,11 @@ function PreviewLine({
   const ref = useRef<HTMLParagraphElement>(null);
   const lineStyle = useDesktopLyricsLineStyle(ref, look, text);
   return (
-    <p ref={ref} className="truncate" style={{ ...lineStyle, ...style }}>
+    <p
+      ref={ref}
+      className="desktop-lyrics-line truncate"
+      style={{ ...lineStyle, ...style }}
+    >
       {children}
     </p>
   );

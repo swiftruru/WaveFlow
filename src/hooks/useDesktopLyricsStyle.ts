@@ -40,6 +40,9 @@ export interface DesktopLyricsStyle {
   /** Opacity of the row under the current line, 0 to 1: how far it steps
    *  back from the line being sung. */
   secondLineOpacity: number;
+  /** Width in em over which the fill of the word being sung fades out.
+   *  `0` ends it on a sharp edge. */
+  fillSoftness: number;
   /** Opacity of the panel behind the text, 0–80 %. 0 floats the text on
    *  the desktop with nothing behind it. */
   backgroundOpacity: number;
@@ -73,6 +76,8 @@ export const SECOND_LINE_SCALE_STEP = 0.01;
 export const SECOND_LINE_OPACITY_MIN = 0.3;
 export const SECOND_LINE_OPACITY_MAX = 1;
 export const SECOND_LINE_OPACITY_STEP = 0.05;
+export const FILL_SOFTNESS_MAX = 1.5;
+export const FILL_SOFTNESS_STEP = 0.05;
 export const BACKGROUND_OPACITY_MAX = 80;
 export const OUTLINE_WIDTH_MAX = 6;
 
@@ -394,6 +399,13 @@ export function parseStyle(raw: string | null): DesktopLyricsStyle {
       SECOND_LINE_OPACITY_MAX,
       SECOND_LINE_OPACITY_STEP,
       d.secondLineOpacity,
+    ),
+    fillSoftness: clampStep(
+      parsed.fillSoftness,
+      0,
+      FILL_SOFTNESS_MAX,
+      FILL_SOFTNESS_STEP,
+      d.fillSoftness,
     ),
     backgroundOpacity: clamp(
       parsed.backgroundOpacity,

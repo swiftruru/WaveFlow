@@ -3342,6 +3342,8 @@
       "outline": "縁取り",
       "outlineColor": "縁取りの色",
       "outlineNone": "なし",
+      "fillSoftness": "塗りの柔らかさ",
+      "fillSharp": "くっきり",
       "secondLineSize": "2 行目のサイズ",
       "secondLineOpacity": "2 行目の不透明度",
       "showTranslation": "翻訳を表示",
