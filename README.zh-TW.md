@@ -30,24 +30,24 @@
 ## 畫面截圖
 
 <p align="center">
-  <img src="docs/fork/desktop-lyrics-window.jpg" width="730" alt="桌面歌詞視窗：一行圓體中文歌詞，前幾個字隨著演唱填上顏色，下方是一行英文" />
+  <img src="docs/fork/desktop-lyrics.gif" width="730" alt="桌面歌詞視窗：一行圓體中文歌詞隨著演唱逐字填上顏色，接著是一行英文逐字填色" />
   <br />
   <sub>桌面歌詞視窗，使用電腦上安裝的圓體中文字型</sub>
 </p>
 
 <p align="center">
-  <img src="docs/fork/desktop-lyrics-settings.jpg" width="800" alt="桌面歌詞的設定：文字預覽、樣式組、字型，以及大小、字重、字距、行距與描邊的滑桿" />
+  <img src="docs/fork/font-picker.gif" width="800" alt="字型選單：在建議的字型之間逐一切換，預覽跟著變化；切到中文分頁，再用名稱搜尋字型並選用" />
   <br />
-  <sub>設定畫面：即時預覽、樣式組，以及新增的字重、間距與描邊設定</sub>
+  <sub>選擇字型：依文字系統分類、可用名稱搜尋，歌詞預覽會跟著選取的字型變化</sub>
 </p>
 
 <p align="center">
-  <img src="docs/fork/font-picker.jpg" width="800" alt="字型選單：建議、中文、日文、韓文、英文與全部的分頁，每個字型家族用自己的字型顯示範例，旁邊是兩行歌詞的預覽" />
+  <img src="docs/fork/presets.gif" width="800" alt="桌面歌詞的設定：點選四個樣式組，預覽的整體外觀隨之改變；接著逐一調整字重、字距與描邊的滑桿" />
   <br />
-  <sub>字型選單：依文字系統分類，每個字型都有範例字，旁邊即時預覽歌詞</sub>
+  <sub>樣式組一鍵套用整組外觀；字重、字距與描邊可以再逐項調整</sub>
 </p>
 
-圖中的歌詞是這個 fork 作者自己的創作。截圖取自英文介面；App 本身有繁體中文介面。
+畫面中的歌詞是這個 fork 作者自己的創作。錄製時使用英文介面；App 本身有繁體中文介面。
 
 ## 目前狀態
 

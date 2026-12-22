@@ -30,24 +30,24 @@ The feature branches are cut from upstream `main` and rebased onto it from time 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/fork/desktop-lyrics-window.jpg" width="730" alt="The desktop lyrics window: a line in a rounded Chinese font, its first words filled in as they are sung, and an English line under it" />
+  <img src="docs/fork/desktop-lyrics.gif" width="730" alt="The desktop lyrics window: a line in a rounded Chinese font filling in character by character as it is sung, then an English line filling in word by word" />
   <br />
   <sub>The desktop lyrics window, in a rounded Chinese font installed on the machine</sub>
 </p>
 
 <p align="center">
-  <img src="docs/fork/desktop-lyrics-settings.jpg" width="800" alt="The desktop lyrics settings: a preview of the text, the presets, the font, and sliders for size, weight, letter spacing, line spacing and outline" />
+  <img src="docs/fork/font-picker.gif" width="800" alt="The font picker: stepping through the suggested fonts while the preview follows, switching to the Chinese tab, then searching for a font by name and choosing it" />
   <br />
-  <sub>The settings, with a preview, the presets, and the new weight, spacing and outline controls</sub>
+  <sub>Choosing a font: families sorted by writing system, a search by name, and a preview of the lyrics that follows the selection</sub>
 </p>
 
 <p align="center">
-  <img src="docs/fork/font-picker.jpg" width="800" alt="The font picker: tabs for suggested, Chinese, Japanese, Korean, Latin and all fonts, a list where each family shows a sample in its own font, and a preview of two lines of lyrics beside it" />
+  <img src="docs/fork/presets.gif" width="800" alt="The desktop lyrics settings: clicking four presets changes the whole look of the preview, then the weight, letter spacing and outline sliders change it one at a time" />
   <br />
-  <sub>The font picker: families sorted by writing system, each with a sample, and a live preview of the lyrics</sub>
+  <sub>Presets set the whole look in one click; weight, letter spacing and outline can then be adjusted one by one</sub>
 </p>
 
-The lyrics in these pictures are the fork author's own.
+The lyrics in these recordings are the fork author's own.
 
 ## Status
 
