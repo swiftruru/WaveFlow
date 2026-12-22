@@ -22,6 +22,11 @@ import {
  * still matches it, so the row also says where the current look came
  * from. It sets the look only: what the window shows (translation, next
  * line, progress bar, hiding while paused) is not part of one.
+ *
+ * A preset WaveFlow comes with is a look for whatever family is in use:
+ * the family is the user's own choice, and one click on a set of colours
+ * should not undo it. A preset the user saved holds the family it was
+ * saved with, since that one they chose for it.
  */
 export function DesktopLyricsPresets({
   style,
@@ -63,16 +68,19 @@ export function DesktopLyricsPresets({
       </div>
 
       <ul aria-labelledby={titleId} className="flex flex-wrap gap-2">
-        {BUILT_IN_DESKTOP_LYRICS_PRESETS.map((preset) => (
-          <PresetChip
-            key={preset.id}
-            name={t(`settings.desktopLyrics.presets.names.${preset.id}`)}
-            look={preset.look}
-            active={sameDesktopLyricsLook(current, preset.look)}
-            disabled={inert}
-            onApply={() => onApply(preset.look)}
-          />
-        ))}
+        {BUILT_IN_DESKTOP_LYRICS_PRESETS.map((preset) => {
+          const look = { ...preset.look, fontFamily: current.fontFamily };
+          return (
+            <PresetChip
+              key={preset.id}
+              name={t(`settings.desktopLyrics.presets.names.${preset.id}`)}
+              look={look}
+              active={sameDesktopLyricsLook(current, look)}
+              disabled={inert}
+              onApply={() => onApply(look)}
+            />
+          );
+        })}
         {presets.map((preset) => (
           <PresetChip
             key={preset.id}

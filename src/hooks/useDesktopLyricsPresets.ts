@@ -25,6 +25,9 @@ const DEFAULT_LOOK = desktopLyricsLook(DEFAULT_DESKTOP_LYRICS_STYLE);
  * The presets WaveFlow comes with, named in `settings.desktopLyrics.presets.names`.
  * The first is the default look, so the row always has a way back that
  * does not touch what the window shows, which "Reset appearance" does.
+ *
+ * The family of these looks is not applied: the row draws each of them in
+ * the family in use, so choosing one keeps the font the user picked.
  */
 export const BUILT_IN_DESKTOP_LYRICS_PRESETS = [
   { id: "emerald", look: DEFAULT_LOOK },
