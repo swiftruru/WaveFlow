@@ -24,6 +24,7 @@ import {
   useDesktopLyricsStyle,
   type DesktopLyricsStyle,
 } from "../../../hooks/useDesktopLyricsStyle";
+import { ColorField, RangeField, ToggleField } from "./LyricsStyleFields";
 
 /** The preview's ceiling, in px: the card is narrower than the overlay,
  *  and past this a large size would show less of the line, not more. */
@@ -164,174 +165,95 @@ export function DesktopLyricsCard() {
         <legend className="sr-only">
           {t("settings.organization.groups.desktopLyrics")}
         </legend>
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-200">
-          <span className="flex justify-between">
-            {t("settings.desktopLyrics.fontSize")}
-            <span className="tabular-nums text-zinc-500">
-              {style.fontSize}px
-            </span>
-          </span>
-          <input
-            type="range"
-            min={FONT_SIZE_MIN}
-            max={FONT_SIZE_MAX}
-            step={2}
-            value={style.fontSize}
-            onChange={(e) => update({ fontSize: Number(e.target.value) })}
-            className="accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-200">
-          <span className="flex justify-between">
-            {t("settings.desktopLyrics.fontWeight")}
-            <span className="tabular-nums text-zinc-500">
-              {style.fontWeight}
-            </span>
-          </span>
-          <input
-            type="range"
-            min={FONT_WEIGHT_MIN}
-            max={FONT_WEIGHT_MAX}
-            step={FONT_WEIGHT_STEP}
-            value={style.fontWeight}
-            onChange={(e) => update({ fontWeight: Number(e.target.value) })}
-            className="accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-200">
-          <span className="flex justify-between">
-            {t("settings.desktopLyrics.letterSpacing")}
-            <span className="tabular-nums text-zinc-500">
-              {letterSpacingText}
-            </span>
-          </span>
-          <input
-            type="range"
-            min={LETTER_SPACING_MIN}
-            max={LETTER_SPACING_MAX}
-            step={LETTER_SPACING_STEP}
-            value={style.letterSpacing}
-            aria-valuetext={letterSpacingText}
-            onChange={(e) => update({ letterSpacing: Number(e.target.value) })}
-            className="accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-200">
-          <span className="flex justify-between">
-            {t("settings.desktopLyrics.lineHeight")}
-            <span className="tabular-nums text-zinc-500">
-              {style.lineHeight}
-            </span>
-          </span>
-          <input
-            type="range"
-            min={LINE_HEIGHT_MIN}
-            max={LINE_HEIGHT_MAX}
-            step={LINE_HEIGHT_STEP}
-            value={style.lineHeight}
-            onChange={(e) => update({ lineHeight: Number(e.target.value) })}
-            className="accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex items-center justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-200">
-          {t("settings.desktopLyrics.textColor")}
-          <input
-            type="color"
-            value={style.textColor}
-            onChange={(e) => update({ textColor: e.target.value })}
-            className="h-8 w-12 cursor-pointer rounded border border-zinc-200 dark:border-zinc-700 bg-transparent"
-          />
-        </label>
-
-        <label className="flex items-center justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-200">
-          {t("settings.desktopLyrics.highlightColor")}
-          <input
-            type="color"
-            value={style.highlightColor}
-            onChange={(e) => update({ highlightColor: e.target.value })}
-            className="h-8 w-12 cursor-pointer rounded border border-zinc-200 dark:border-zinc-700 bg-transparent"
-          />
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-200">
-          <span className="flex justify-between">
-            {t("settings.desktopLyrics.outline")}
-            <span className="tabular-nums text-zinc-500">
-              {style.outlineWidth === 0
-                ? t("settings.desktopLyrics.outlineNone")
-                : `${style.outlineWidth}px`}
-            </span>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={OUTLINE_WIDTH_MAX}
-            step={1}
-            value={style.outlineWidth}
-            onChange={(e) => update({ outlineWidth: Number(e.target.value) })}
-            className="accent-emerald-500"
-          />
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-zinc-700 dark:text-zinc-200">
-          <span className="flex justify-between">
-            {t("settings.desktopLyrics.background")}
-            <span className="tabular-nums text-zinc-500">
-              {style.backgroundOpacity}%
-            </span>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={BACKGROUND_OPACITY_MAX}
-            step={5}
-            value={style.backgroundOpacity}
-            onChange={(e) =>
-              update({ backgroundOpacity: Number(e.target.value) })
-            }
-            className="accent-emerald-500"
-          />
-        </label>
-
-        <div className="flex items-center justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-200">
-          <span>{t("settings.desktopLyrics.showTranslation")}</span>
-          <ToggleSwitch
-            enabled={ready ? style.showTranslation : null}
-            onToggle={() => update({ showTranslation: !style.showTranslation })}
-            label={t("settings.desktopLyrics.showTranslation")}
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-200">
-          <span>{t("settings.desktopLyrics.showNextLine")}</span>
-          <ToggleSwitch
-            enabled={ready ? style.showNextLine : null}
-            onToggle={() => update({ showNextLine: !style.showNextLine })}
-            label={t("settings.desktopLyrics.showNextLine")}
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-200">
-          <span>{t("settings.desktopLyrics.showProgress")}</span>
-          <ToggleSwitch
-            enabled={ready ? style.showProgress : null}
-            onToggle={() => update({ showProgress: !style.showProgress })}
-            label={t("settings.desktopLyrics.showProgress")}
-          />
-        </div>
-
-        <div className="flex items-center justify-between gap-3 text-sm text-zinc-700 dark:text-zinc-200">
-          <span>{t("settings.desktopLyrics.hideOnPause")}</span>
-          <ToggleSwitch
-            enabled={ready ? style.hideOnPause : null}
-            onToggle={() => update({ hideOnPause: !style.hideOnPause })}
-            label={t("settings.desktopLyrics.hideOnPause")}
-          />
-        </div>
+        <RangeField
+          label={t("settings.desktopLyrics.fontSize")}
+          valueText={`${style.fontSize}px`}
+          min={FONT_SIZE_MIN}
+          max={FONT_SIZE_MAX}
+          step={2}
+          value={style.fontSize}
+          onChange={(fontSize) => update({ fontSize })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.fontWeight")}
+          valueText={style.fontWeight}
+          min={FONT_WEIGHT_MIN}
+          max={FONT_WEIGHT_MAX}
+          step={FONT_WEIGHT_STEP}
+          value={style.fontWeight}
+          onChange={(fontWeight) => update({ fontWeight })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.letterSpacing")}
+          valueText={letterSpacingText}
+          spokenValue={letterSpacingText}
+          min={LETTER_SPACING_MIN}
+          max={LETTER_SPACING_MAX}
+          step={LETTER_SPACING_STEP}
+          value={style.letterSpacing}
+          onChange={(letterSpacing) => update({ letterSpacing })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.lineHeight")}
+          valueText={style.lineHeight}
+          min={LINE_HEIGHT_MIN}
+          max={LINE_HEIGHT_MAX}
+          step={LINE_HEIGHT_STEP}
+          value={style.lineHeight}
+          onChange={(lineHeight) => update({ lineHeight })}
+        />
+        <ColorField
+          label={t("settings.desktopLyrics.textColor")}
+          value={style.textColor}
+          onChange={(textColor) => update({ textColor })}
+        />
+        <ColorField
+          label={t("settings.desktopLyrics.highlightColor")}
+          value={style.highlightColor}
+          onChange={(highlightColor) => update({ highlightColor })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.outline")}
+          valueText={
+            style.outlineWidth === 0
+              ? t("settings.desktopLyrics.outlineNone")
+              : `${style.outlineWidth}px`
+          }
+          min={0}
+          max={OUTLINE_WIDTH_MAX}
+          step={1}
+          value={style.outlineWidth}
+          onChange={(outlineWidth) => update({ outlineWidth })}
+        />
+        <RangeField
+          label={t("settings.desktopLyrics.background")}
+          valueText={`${style.backgroundOpacity}%`}
+          min={0}
+          max={BACKGROUND_OPACITY_MAX}
+          step={5}
+          value={style.backgroundOpacity}
+          onChange={(backgroundOpacity) => update({ backgroundOpacity })}
+        />
+        <ToggleField
+          label={t("settings.desktopLyrics.showTranslation")}
+          enabled={ready ? style.showTranslation : null}
+          onToggle={() => update({ showTranslation: !style.showTranslation })}
+        />
+        <ToggleField
+          label={t("settings.desktopLyrics.showNextLine")}
+          enabled={ready ? style.showNextLine : null}
+          onToggle={() => update({ showNextLine: !style.showNextLine })}
+        />
+        <ToggleField
+          label={t("settings.desktopLyrics.showProgress")}
+          enabled={ready ? style.showProgress : null}
+          onToggle={() => update({ showProgress: !style.showProgress })}
+        />
+        <ToggleField
+          label={t("settings.desktopLyrics.hideOnPause")}
+          enabled={ready ? style.hideOnPause : null}
+          onToggle={() => update({ hideOnPause: !style.hideOnPause })}
+        />
       </fieldset>
 
       <button
