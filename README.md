@@ -42,9 +42,9 @@ The feature branches are cut from upstream `main` and rebased onto it from time 
 </p>
 
 <p align="center">
-  <img src="docs/fork/presets.gif" width="800" alt="The desktop lyrics settings: clicking four presets changes the whole look of the preview, then the weight, letter spacing and outline sliders change it one at a time" />
+  <img src="docs/fork/presets.gif" width="800" alt="The desktop lyrics settings: clicking three presets changes the colours, weight and spacing of the preview while the chosen font stays, then the weight, letter spacing and outline sliders change it one at a time" />
   <br />
-  <sub>Presets set the whole look in one click; weight, letter spacing and outline can then be adjusted one by one</sub>
+  <sub>Presets change the look in one click and keep the chosen font; weight, letter spacing and outline can then be adjusted one by one</sub>
 </p>
 
 The lyrics in these recordings are the fork author's own.
