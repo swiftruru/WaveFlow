@@ -3340,7 +3340,26 @@
         "search": "글꼴 검색",
         "empty": "일치하는 글꼴이 없습니다.",
         "failed": "설치된 글꼴 목록을 불러올 수 없습니다.",
-        "defaultHint": "인터페이스 글꼴"
+        "defaultHint": "인터페이스 글꼴",
+        "tabsLabel": "문자별 글꼴",
+        "tabs": {
+          "suggested": "추천",
+          "chinese": "중국어",
+          "japanese": "일본어",
+          "korean": "한국어",
+          "latin": "라틴 문자",
+          "all": "전체"
+        },
+        "groups": {
+          "sans": "고딕체 · 둥근 고딕체",
+          "serif": "명조체",
+          "script": "손글씨 · 장식",
+          "other": "기타"
+        },
+        "suggestedHint": "굵은 두께가 있는 고딕체 글꼴 모음으로, 바탕화면 위에서도 잘 읽힙니다. 설치된 모든 글꼴은 전체에 있습니다.",
+        "weights": "두께:",
+        "previewVariable": "가변 글꼴은 기본 두께로 미리 봅니다.",
+        "previewMissing": "이 글꼴에는 이 문자 중 일부가 없습니다. 그 문자는 기본 글꼴로 표시됩니다."
       },
       "fontSize": "글자 크기",
       "fontWeight": "글자 굵기",

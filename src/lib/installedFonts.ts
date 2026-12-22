@@ -22,7 +22,7 @@ import {
  * face out of `document.fonts` gives nothing back, and neither does a
  * collection; loading the same face again adds to it. So a face is
  * loaded once ({@link loadFace}) and only to set text in. What merely
- * shows a font, the picker's rows, draws its name from the outlines
+ * shows a font, the picker's rows and its preview, draws from the outlines
  * ({@link fontTextOutline}) and loads nothing.
  */
 
@@ -140,22 +140,26 @@ interface KeptOutline {
 const outlines = new Map<string, KeptOutline>();
 const OUTLINES_MAX = 400;
 
-const outlineKey = (face: InstalledFontFace, text: string) =>
-  `${face.id}\n${text}`;
+const outlineKey = (face: InstalledFontFace, text: string, tracking: number) =>
+  `${face.id}\n${tracking}\n${text}`;
 
 /**
  * `text` as `face` draws it, as a path, or `null` when the face cannot
- * draw all of it. Kept, so a list scrolled back shows at once what it
- * showed before.
+ * draw all of it. `tracking` sets the characters apart, in thousandths
+ * of an em. Kept, so a list scrolled back shows at once what it showed
+ * before.
  */
 export function fontTextOutline(
   face: InstalledFontFace,
   text: string,
+  tracking = 0,
 ): Promise<FontTextOutline | null> {
-  const key = outlineKey(face, text);
+  const key = outlineKey(face, text, tracking);
   const known = outlines.get(key);
   if (known) return known.asked;
-  const kept: KeptOutline = { asked: outlineFontText(face.id, text) };
+  const kept: KeptOutline = {
+    asked: outlineFontText(face.id, text, tracking),
+  };
   kept.asked.then(
     (answer) => {
       kept.answer = answer;
@@ -177,8 +181,9 @@ export function fontTextOutline(
 export function knownFontTextOutline(
   face: InstalledFontFace,
   text: string,
+  tracking = 0,
 ): FontTextOutline | null | undefined {
-  return outlines.get(outlineKey(face, text))?.answer;
+  return outlines.get(outlineKey(face, text, tracking))?.answer;
 }
 
 /** The `font-family` that draws in a loaded face, falling back on the

@@ -3415,7 +3415,26 @@
         "search": "Procurar tipos de letra",
         "empty": "Nenhum tipo de letra corresponde.",
         "failed": "Não foi possível listar os tipos de letra instalados.",
-        "defaultHint": "O tipo de letra da interface"
+        "defaultHint": "O tipo de letra da interface",
+        "tabsLabel": "Tipos de letra por escrita",
+        "tabs": {
+          "suggested": "Sugeridos",
+          "chinese": "Chinês",
+          "japanese": "Japonês",
+          "korean": "Coreano",
+          "latin": "Latino",
+          "all": "Todos"
+        },
+        "groups": {
+          "sans": "Sem serifa e arredondados",
+          "serif": "Com serifa",
+          "script": "Manuscritos e decorativos",
+          "other": "Outros"
+        },
+        "suggestedHint": "Famílias sem serifa com um peso negrito, que continuam legíveis sobre um ambiente de trabalho. Todos os tipos de letra instalados estão em Todos.",
+        "weights": "Pesos:",
+        "previewVariable": "Um tipo de letra variável é pré-visualizado no seu peso predefinido.",
+        "previewMissing": "Faltam a este tipo de letra alguns destes caracteres. O tipo de letra predefinido desenha-os."
       },
       "fontSize": "Tamanho do texto",
       "fontWeight": "Espessura do texto",

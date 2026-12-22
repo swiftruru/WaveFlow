@@ -31,8 +31,21 @@ export interface FontFamily {
   name: string;
   /** Its names in other languages: 蘋方-繁 for PingFang TC. */
   localized: FontName[];
+  /** The writing it was made for, read off the characters it has. */
+  script: FontScript;
+  /** Every writing it has the characters of. */
+  covers: FontCoverage[];
+  /** How its strokes end, as far as the file says. */
+  shape: FontShape;
   faces: InstalledFontFace[];
 }
+
+/** `other` is another writing, or symbols. */
+export type FontScript = "zh" | "ja" | "ko" | "latin" | "other";
+export type FontCoverage = "latin" | "zh-Hant" | "zh-Hans" | "ja" | "ko";
+/** `sans` holds the rounded faces too; `script` the handwritten ones and
+ *  those made for show. */
+export type FontShape = "sans" | "serif" | "script" | "unknown";
 
 /**
  * The font families installed on this machine, by name. The backend
@@ -59,12 +72,18 @@ export interface FontTextOutline {
 
 /**
  * `text` as the face draws it, or `null` when the face cannot draw all
- * of it (a symbol font asked for its own Latin name). A few kilobytes,
- * where {@link readFontFace} is the whole file.
+ * of it (a symbol font asked for Latin letters). A few kilobytes, where
+ * {@link readFontFace} is the whole file. `tracking` sets the characters
+ * apart, in thousandths of an em.
  */
 export function outlineFontText(
   id: string,
   text: string,
+  tracking = 0,
 ): Promise<FontTextOutline | null> {
-  return invoke<FontTextOutline | null>("outline_font_text", { id, text });
+  return invoke<FontTextOutline | null>("outline_font_text", {
+    id,
+    text,
+    tracking,
+  });
 }

@@ -3417,7 +3417,26 @@
         "search": "Cerca caratteri",
         "empty": "Nessun carattere corrisponde.",
         "failed": "Impossibile elencare i caratteri installati.",
-        "defaultHint": "Il carattere dell'interfaccia"
+        "defaultHint": "Il carattere dell'interfaccia",
+        "tabsLabel": "Font per scrittura",
+        "tabs": {
+          "suggested": "Consigliati",
+          "chinese": "Cinese",
+          "japanese": "Giapponese",
+          "korean": "Coreano",
+          "latin": "Latino",
+          "all": "Tutti"
+        },
+        "groups": {
+          "sans": "Senza grazie e arrotondati",
+          "serif": "Con grazie",
+          "script": "Calligrafici e decorativi",
+          "other": "Altri"
+        },
+        "suggestedHint": "Famiglie senza grazie con un peso grassetto, che restano leggibili sopra una scrivania. Tutti i font installati sono in Tutti.",
+        "weights": "Pesi:",
+        "previewVariable": "Un font variabile è mostrato nel suo peso predefinito.",
+        "previewMissing": "A questo font mancano alcuni di questi caratteri. Li disegna il font predefinito."
       },
       "fontSize": "Dimensione del testo",
       "fontWeight": "Spessore del testo",

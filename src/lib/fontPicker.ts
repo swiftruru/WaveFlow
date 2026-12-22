@@ -1,0 +1,254 @@
+import type {
+  FontCoverage,
+  FontFamily,
+  FontScript,
+  FontShape,
+} from "./tauri/fonts";
+
+/**
+ * How the font picker sorts several hundred installed families into
+ * something that can be read: by the writing a family sets, then by how
+ * its strokes end. No drawing here, only the order of things.
+ */
+
+/** A writing with a tab of its own. Families of another one, and symbol
+ *  fonts, are under `all` only. */
+export type FontScriptTab = Exclude<FontScript, "other">;
+export type FontTab = "suggested" | FontScriptTab | "all";
+/** What a heading in the list stands for: a writing in the suggestions,
+ *  a shape in a writing's tab. */
+export type FontGroup = FontScriptTab | FontShape;
+
+export type FontRow =
+  /** The way back to the interface font. */
+  | { kind: "default" }
+  | { kind: "header"; group: FontGroup }
+  | { kind: "font"; family: FontFamily };
+
+const SCRIPT_TABS: readonly FontScriptTab[] = ["zh", "ja", "ko", "latin"];
+const SHAPES: readonly FontShape[] = ["sans", "serif", "script", "unknown"];
+
+/** The weight a face reads as bold from. */
+const BOLD_FROM = 600;
+
+/** Whether `family` has an upright face that reads as bold. */
+export function hasBoldFace(family: FontFamily): boolean {
+  return family.faces.some(
+    (face) =>
+      !face.italic &&
+      (face.weight >= BOLD_FROM ||
+        (face.weightAxis !== null && face.weightAxis[1] >= BOLD_FROM)),
+  );
+}
+
+/**
+ * Whether `family` is one to offer first for lyrics: plain or rounded
+ * strokes, and a bold face. Lyrics are read at a glance, over a cover or
+ * over the desktop, where thin strokes and serifs break up.
+ *
+ * A family whose file does not say how it looks is not suggested. It is
+ * still under its writing and under `all`.
+ */
+export function isSuggestedFont(family: FontFamily): boolean {
+  return (
+    family.script !== "other" && family.shape === "sans" && hasBoldFace(family)
+  );
+}
+
+/** The tab `family` is found under first, `undefined` being the default
+ *  font. */
+export function tabOfFont(family: FontFamily | undefined): FontTab {
+  if (!family || isSuggestedFont(family)) return "suggested";
+  return family.script === "other" ? "all" : family.script;
+}
+
+/** The tabs worth showing for `families`: no tab of a writing nothing
+ *  installed sets. */
+export function fontTabs(families: FontFamily[]): FontTab[] {
+  const tabs: FontTab[] = [];
+  if (families.some(isSuggestedFont)) tabs.push("suggested");
+  for (const script of SCRIPT_TABS) {
+    if (families.some((family) => family.script === script)) tabs.push(script);
+  }
+  tabs.push("all");
+  return tabs;
+}
+
+/**
+ * The writing to put first: the one of the font in use when that is
+ * Chinese, Japanese or Korean, else the first of those among `languages`
+ * (the interface's, then the system's), else Latin. Someone who reads
+ * Chinese on an English system is common; the reverse is not.
+ */
+export function preferredFontScript(
+  current: FontFamily | undefined,
+  languages: readonly string[],
+): FontScriptTab {
+  if (current && current.script !== "other" && current.script !== "latin") {
+    return current.script;
+  }
+  for (const language of languages) {
+    const primary = language.toLowerCase().split("-")[0];
+    if (primary === "zh" || primary === "ja" || primary === "ko") {
+      return primary;
+    }
+  }
+  return "latin";
+}
+
+/** Which Chinese `languages` ask for, or `null` when none of them is
+ *  Chinese. */
+export function chineseForm(
+  languages: readonly string[],
+): "zh-Hant" | "zh-Hans" | null {
+  for (const language of languages) {
+    const parts = language.toLowerCase().split("-");
+    if (parts[0] !== "zh") continue;
+    const traditional = ["hant", "tw", "hk", "mo"].some((part) =>
+      parts.includes(part),
+    );
+    return traditional ? "zh-Hant" : "zh-Hans";
+  }
+  return null;
+}
+
+/**
+ * The rows of `tab`. The suggestions are grouped by writing, `preferred`
+ * first; a writing's tab by shape, the plain faces first; `all` is every
+ * family by name.
+ */
+export function fontRows(
+  families: FontFamily[],
+  tab: FontTab,
+  preferred: FontScriptTab,
+): FontRow[] {
+  const rows: FontRow[] = [{ kind: "default" }];
+  const add = (group: FontGroup, found: FontFamily[]) => {
+    if (found.length === 0) return;
+    rows.push({ kind: "header", group });
+    for (const family of found) rows.push({ kind: "font", family });
+  };
+  if (tab === "all") {
+    for (const family of families) rows.push({ kind: "font", family });
+  } else if (tab === "suggested") {
+    const suggested = families.filter(isSuggestedFont);
+    const scripts = [
+      preferred,
+      ...SCRIPT_TABS.filter((script) => script !== preferred),
+    ];
+    for (const script of scripts) {
+      add(
+        script,
+        suggested.filter((family) => family.script === script),
+      );
+    }
+  } else {
+    const written = families.filter((family) => family.script === tab);
+    for (const shape of SHAPES) {
+      add(
+        shape,
+        written.filter((family) => family.shape === shape),
+      );
+    }
+  }
+  return rows;
+}
+
+/** `text` folded for comparing: case, width and spaces set aside, so
+ *  "notosans" finds "Noto Sans" and full-width letters find half-width. */
+function fold(text: string): string {
+  return text.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+}
+
+/** The families one of whose names holds `query`, whatever their tab. */
+export function searchFonts(families: FontFamily[], query: string): FontRow[] {
+  const wanted = fold(query);
+  return families
+    .filter(
+      (family) =>
+        fold(family.name).includes(wanted) ||
+        family.localized.some((name) => fold(name.name).includes(wanted)),
+    )
+    .map((family) => ({ kind: "font", family }));
+}
+
+/**
+ * The name to show `family` by to someone reading `language`, and the
+ * other one to put beside it: a font is looked for by the name its
+ * reader knows, and recognised by the other.
+ */
+export function fontDisplayNames(
+  family: FontFamily,
+  language: string,
+): { main: string; other: string | undefined } {
+  const primary = language.split("-")[0];
+  const own =
+    family.localized.find((name) => name.lang === language) ??
+    family.localized.find((name) => name.lang.split("-")[0] === primary);
+  if (own) return { main: own.name, other: family.name };
+  return {
+    main: family.name,
+    other: family.localized.find((name) => name.lang !== "")?.name,
+  };
+}
+
+/** The Chinese a family is shown in: the one it has, and `form` when it
+ *  has both. */
+function chineseOf(
+  family: FontFamily,
+  form: "zh-Hant" | "zh-Hans" | null,
+): FontCoverage {
+  const has = (covered: FontCoverage) => family.covers.includes(covered);
+  if (has("zh-Hant") && has("zh-Hans")) return form ?? "zh-Hant";
+  return has("zh-Hans") ? "zh-Hans" : "zh-Hant";
+}
+
+/**
+ * A few characters to draw in `family` on its row, in the writing it was
+ * made for: a family is chosen for how it sets lyrics, and its own name
+ * says little about that. `null` for a family of symbols or of a writing
+ * without a sample here, whose row shows its name alone.
+ */
+export function fontSample(
+  family: FontFamily,
+  form: "zh-Hant" | "zh-Hans" | null,
+): string | null {
+  const latin = family.covers.includes("latin") ? "Lyrics" : "";
+  const word = {
+    zh: chineseOf(family, form) === "zh-Hans" ? "歌词" : "歌詞",
+    ja: "うた",
+    ko: "가사",
+    latin: "",
+    other: "",
+  }[family.script];
+  const sample = [word, latin].filter((part) => part !== "").join(" ");
+  return sample === "" ? null : sample;
+}
+
+/**
+ * Two lines to preview `family` with, the way a lyrics window shows a
+ * line and the one under it: one in the family's own writing and one in
+ * English, since lyrics mix the two. Made up for the purpose, like the
+ * preview in Settings.
+ */
+export function fontDemoLines(
+  family: FontFamily | null,
+  form: "zh-Hant" | "zh-Hans" | null,
+): [string, string] {
+  const english = "Paper lanterns drift along the bay";
+  switch (family?.script) {
+    case "zh":
+      return [
+        chineseOf(family, form) === "zh-Hans"
+          ? "纸灯笼沿着港湾慢慢漂"
+          : "紙燈籠沿著港灣慢慢漂",
+        english,
+      ];
+    case "ja":
+      return ["紙の灯りが港に流れる", english];
+    case "ko":
+      return ["종이 등불이 항구를 따라 흘러요", english];
+    default:
+      return [english, "and the tide carries them home"];
+  }
+}

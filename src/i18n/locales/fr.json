@@ -3414,7 +3414,26 @@
         "search": "Rechercher une police",
         "empty": "Aucune police ne correspond.",
         "failed": "Impossible de lister les polices installées.",
-        "defaultHint": "La police de l'interface"
+        "defaultHint": "La police de l'interface",
+        "tabsLabel": "Polices par écriture",
+        "tabs": {
+          "suggested": "Suggérées",
+          "chinese": "Chinois",
+          "japanese": "Japonais",
+          "korean": "Coréen",
+          "latin": "Latin",
+          "all": "Toutes"
+        },
+        "groups": {
+          "sans": "Sans empattement et arrondies",
+          "serif": "Avec empattement",
+          "script": "Manuscrites et de titrage",
+          "other": "Autres"
+        },
+        "suggestedHint": "Familles sans empattement dotées d’une graisse grasse, qui restent lisibles sur un bureau. Toutes les polices installées sont sous Toutes.",
+        "weights": "Graisses :",
+        "previewVariable": "Une police variable est prévisualisée à sa graisse par défaut.",
+        "previewMissing": "Cette police n’a pas certains de ces caractères. La police par défaut les dessine."
       },
       "fontSize": "Taille du texte",
       "fontWeight": "Graisse du texte",

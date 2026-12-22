@@ -3343,7 +3343,26 @@
         "search": "Yazı tiplerinde ara",
         "empty": "Eşleşen yazı tipi yok.",
         "failed": "Yüklü yazı tipleri listelenemedi.",
-        "defaultHint": "Arayüzün yazı tipi"
+        "defaultHint": "Arayüzün yazı tipi",
+        "tabsLabel": "Yazıya göre yazı tipleri",
+        "tabs": {
+          "suggested": "Önerilenler",
+          "chinese": "Çince",
+          "japanese": "Japonca",
+          "korean": "Korece",
+          "latin": "Latin",
+          "all": "Tümü"
+        },
+        "groups": {
+          "sans": "Serifsiz ve yuvarlak",
+          "serif": "Serifli",
+          "script": "El yazısı ve süslü",
+          "other": "Diğer"
+        },
+        "suggestedHint": "Masaüstünün üzerinde okunaklı kalan, kalın ağırlığı olan serifsiz aileler. Yüklü tüm yazı tipleri Tümü altındadır.",
+        "weights": "Ağırlıklar:",
+        "previewVariable": "Değişken bir yazı tipi varsayılan ağırlığında önizlenir.",
+        "previewMissing": "Bu yazı tipinde bu karakterlerin bazıları yok. Onları varsayılan yazı tipi çizer."
       },
       "fontSize": "Metin boyutu",
       "fontWeight": "Metin kalınlığı",

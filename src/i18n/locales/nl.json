@@ -3343,7 +3343,26 @@
         "search": "Lettertypen zoeken",
         "empty": "Geen lettertype gevonden.",
         "failed": "De geïnstalleerde lettertypen konden niet worden opgehaald.",
-        "defaultHint": "Het lettertype van de interface"
+        "defaultHint": "Het lettertype van de interface",
+        "tabsLabel": "Lettertypen per schrift",
+        "tabs": {
+          "suggested": "Aanbevolen",
+          "chinese": "Chinees",
+          "japanese": "Japans",
+          "korean": "Koreaans",
+          "latin": "Latijns",
+          "all": "Alle"
+        },
+        "groups": {
+          "sans": "Schreefloos en afgerond",
+          "serif": "Met schreef",
+          "script": "Handschrift en sierletters",
+          "other": "Overige"
+        },
+        "suggestedHint": "Schreefloze families met een vette dikte, die leesbaar blijven boven een bureaublad. Alle geïnstalleerde lettertypen staan onder Alle.",
+        "weights": "Diktes:",
+        "previewVariable": "Een variabel lettertype wordt in zijn standaarddikte getoond.",
+        "previewMissing": "Dit lettertype mist enkele van deze tekens. Het standaardlettertype tekent ze."
       },
       "fontSize": "Tekstgrootte",
       "fontWeight": "Tekstdikte",

@@ -3343,7 +3343,26 @@
         "search": "Search fonts",
         "empty": "No font matches.",
         "failed": "The installed fonts could not be listed.",
-        "defaultHint": "The interface font"
+        "defaultHint": "The interface font",
+        "tabsLabel": "Fonts by writing",
+        "tabs": {
+          "suggested": "Suggested",
+          "chinese": "Chinese",
+          "japanese": "Japanese",
+          "korean": "Korean",
+          "latin": "Latin",
+          "all": "All"
+        },
+        "groups": {
+          "sans": "Sans-serif and rounded",
+          "serif": "Serif",
+          "script": "Handwriting and display",
+          "other": "Other"
+        },
+        "suggestedHint": "Sans-serif families with a bold weight, which stay readable over a desktop. Every installed font is under All.",
+        "weights": "Weights:",
+        "previewVariable": "A variable font is previewed at its default weight.",
+        "previewMissing": "This font lacks some of these characters. The default font draws them."
       },
       "fontSize": "Text size",
       "fontWeight": "Text weight",

@@ -389,6 +389,7 @@ export function DesktopLyricsCard() {
       {pickingFont && (
         <FontPickerModal
           value={style.fontFamily}
+          look={style}
           onSelect={(fontFamily) => update({ fontFamily })}
           onClose={() => setFontAtOpen(null)}
         />

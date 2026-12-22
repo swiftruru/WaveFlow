@@ -3340,7 +3340,26 @@
         "search": "搜索字体",
         "empty": "没有匹配的字体。",
         "failed": "无法列出已安装的字体。",
-        "defaultHint": "界面字体"
+        "defaultHint": "界面字体",
+        "tabsLabel": "按文字分类的字体",
+        "tabs": {
+          "suggested": "推荐",
+          "chinese": "中文",
+          "japanese": "日文",
+          "korean": "韩文",
+          "latin": "西文",
+          "all": "全部"
+        },
+        "groups": {
+          "sans": "黑体・圆体",
+          "serif": "宋体・明体",
+          "script": "楷体・手写・装饰",
+          "other": "其他"
+        },
+        "suggestedHint": "带有粗体字重的黑体与圆体，在桌面上也清晰易读。所有已安装的字体都在“全部”里。",
+        "weights": "字重：",
+        "previewVariable": "可变字体以其默认字重预览。",
+        "previewMissing": "这个字体缺少其中部分字符，这些字符由默认字体显示。"
       },
       "fontSize": "文字大小",
       "fontWeight": "文字粗细",

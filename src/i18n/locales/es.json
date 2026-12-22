@@ -3414,7 +3414,26 @@
         "search": "Buscar fuentes",
         "empty": "Ninguna fuente coincide.",
         "failed": "No se pudieron listar las fuentes instaladas.",
-        "defaultHint": "La fuente de la interfaz"
+        "defaultHint": "La fuente de la interfaz",
+        "tabsLabel": "Fuentes por escritura",
+        "tabs": {
+          "suggested": "Sugeridas",
+          "chinese": "Chino",
+          "japanese": "Japonés",
+          "korean": "Coreano",
+          "latin": "Latino",
+          "all": "Todas"
+        },
+        "groups": {
+          "sans": "Sin serifa y redondeadas",
+          "serif": "Con serifa",
+          "script": "Manuscritas y decorativas",
+          "other": "Otras"
+        },
+        "suggestedHint": "Familias sin serifa con un peso negrita, que siguen siendo legibles sobre un escritorio. Todas las fuentes instaladas están en Todas.",
+        "weights": "Pesos:",
+        "previewVariable": "Una fuente variable se previsualiza con su peso predeterminado.",
+        "previewMissing": "A esta fuente le faltan algunos de estos caracteres. La fuente predeterminada los dibuja."
       },
       "fontSize": "Tamaño del texto",
       "fontWeight": "Grosor del texto",

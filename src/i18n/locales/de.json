@@ -3343,7 +3343,26 @@
         "search": "Schriftarten suchen",
         "empty": "Keine passende Schriftart.",
         "failed": "Die installierten Schriftarten konnten nicht aufgelistet werden.",
-        "defaultHint": "Die Schrift der Oberfläche"
+        "defaultHint": "Die Schrift der Oberfläche",
+        "tabsLabel": "Schriften nach Schriftsystem",
+        "tabs": {
+          "suggested": "Empfohlen",
+          "chinese": "Chinesisch",
+          "japanese": "Japanisch",
+          "korean": "Koreanisch",
+          "latin": "Lateinisch",
+          "all": "Alle"
+        },
+        "groups": {
+          "sans": "Serifenlos und gerundet",
+          "serif": "Serifen",
+          "script": "Handschrift und Zierschrift",
+          "other": "Andere"
+        },
+        "suggestedHint": "Serifenlose Familien mit einem fetten Schnitt, die über einem Schreibtisch lesbar bleiben. Alle installierten Schriften stehen unter Alle.",
+        "weights": "Schriftstärken:",
+        "previewVariable": "Eine variable Schrift wird in ihrer Standardstärke gezeigt.",
+        "previewMissing": "Dieser Schrift fehlen einige dieser Zeichen. Die Standardschrift zeichnet sie."
       },
       "fontSize": "Textgröße",
       "fontWeight": "Schriftstärke",

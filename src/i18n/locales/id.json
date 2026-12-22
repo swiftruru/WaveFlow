@@ -3340,7 +3340,26 @@
         "search": "Cari font",
         "empty": "Tidak ada font yang cocok.",
         "failed": "Font yang terpasang tidak dapat ditampilkan.",
-        "defaultHint": "Font antarmuka"
+        "defaultHint": "Font antarmuka",
+        "tabsLabel": "Font menurut aksara",
+        "tabs": {
+          "suggested": "Disarankan",
+          "chinese": "Mandarin",
+          "japanese": "Jepang",
+          "korean": "Korea",
+          "latin": "Latin",
+          "all": "Semua"
+        },
+        "groups": {
+          "sans": "Tanpa kait dan membulat",
+          "serif": "Berkait",
+          "script": "Tulisan tangan dan hias",
+          "other": "Lainnya"
+        },
+        "suggestedHint": "Keluarga tanpa kait yang memiliki ketebalan tebal, yang tetap terbaca di atas desktop. Semua font yang terpasang ada di Semua.",
+        "weights": "Ketebalan:",
+        "previewVariable": "Font variabel dipratinjau pada ketebalan bawaannya.",
+        "previewMissing": "Font ini tidak memiliki sebagian karakter ini. Font bawaan yang menggambarnya."
       },
       "fontSize": "Ukuran teks",
       "fontWeight": "Ketebalan teks",
