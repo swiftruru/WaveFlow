@@ -1,4 +1,53 @@
 <!-- markdownlint-disable MD033 MD041 -->
+
+# An unofficial fork of WaveFlow
+
+**English** · [繁體中文](README.zh-TW.md)
+
+> [!IMPORTANT]
+> This repository is a personal, unofficial fork of [**InstaZDLL/WaveFlow**](https://github.com/InstaZDLL/WaveFlow).
+> It is not affiliated with, endorsed by or supported by the WaveFlow project.
+>
+> WaveFlow is created and maintained by [InstaZDLL](https://github.com/InstaZDLL). The app, its design and nearly all of the code here are their work and that of the [project's contributors](https://github.com/InstaZDLL/WaveFlow/graphs/contributors).
+>
+> **Looking for the app?** The official website is [waveflow.app](https://waveflow.app) and the official downloads are on the [upstream releases page](https://github.com/InstaZDLL/WaveFlow/releases/latest). This fork publishes no builds.
+
+## What this fork changes
+
+Everything here is about the look of the **desktop lyrics** window. The defaults are upstream's: nothing looks different until one of the new settings is changed.
+
+| Branch                                                                                        | What it holds                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`main`](https://github.com/swiftruru/WaveFlow/tree/main)                                     | A mirror of upstream `main`, with no changes.                                                                                                                       |
+| [`feat/lyrics-text-style`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-text-style) | Weight, letter spacing and line spacing; outline colour; the second row's size and opacity; a soft edge on the sung part of a word; presets that save a whole look. |
+| [`feat/lyrics-fonts`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-fonts)           | On top of the branch above: choosing a font among those installed on the machine, in a picker sorted by writing system with a live preview.                         |
+| `fork-main` (this branch)                                                                     | The two feature branches, plus this notice.                                                                                                                         |
+
+The feature branches are cut from upstream `main` and rebased onto it from time to time, so their history may be rewritten.
+
+## Status
+
+- Work in progress, started in December 2026 and tested on macOS (Apple Silicon) only. Windows and Linux are untested.
+- None of it has been reviewed or accepted by the WaveFlow project. The changes are written so that they can be offered upstream in small parts, and whether any of them belongs in WaveFlow is the maintainer's decision.
+
+## Where to report what
+
+- **A problem with the official WaveFlow** goes to the [upstream issue tracker](https://github.com/InstaZDLL/WaveFlow/issues), after checking that it happens in an official release.
+- **A problem that only happens with the changes in this fork** is not the WaveFlow project's to fix and should not be reported upstream. Issues are not enabled on this fork; the author can be reached through their [GitHub profile](https://github.com/swiftruru).
+
+## License and credits
+
+- WaveFlow is Copyright (C) 2026 InstaZDLL and licensed under the [GNU General Public License, version 3 only](LICENSE). This fork is distributed under the same license, with every upstream copyright and license notice kept.
+- The changes on the branches listed above were made by RuRu ([@swiftruru](https://github.com/swiftruru)) from December 2026 on, and are offered under the same GPL-3.0-only terms. `git log upstream/main..` shows exactly what differs.
+- Third-party notices are upstream's: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Trademark.** The WaveFlow logo is a trademark of InstaZDLL, and upstream's [trademark note](#trademark) applies here: the logo appears below only as part of upstream's own README, to refer to WaveFlow. A build made from this fork must use its own icon and must not present itself as official.
+
+---
+
+**The rest of this file is the WaveFlow project's own README, unchanged.** In it, "this repository" means [InstaZDLL/WaveFlow](https://github.com/InstaZDLL/WaveFlow): the download links, badges, release process and community links below all belong to the upstream project.
+
+---
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg" />
