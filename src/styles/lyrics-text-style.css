@@ -136,4 +136,16 @@
     [data-lyrics-word="unsung"] {
     opacity: 1 !important;
   }
+  /* And it is filled in that colour from its first frame. A skin may fade
+     the fill of the line that becomes the sung one in from transparent
+     (the fluid layout does, over 320 ms), and what its words inherit
+     while that runs is a computed colour, the line's: every word of the
+     line was drawn in the sung colour until the fade ended, at each
+     change of line. Words exist in the sung line only, which no skin
+     blurs, so no shadow stands in for this fill. */
+  :root:not([data-contrast="high"])
+    :is([data-lyrics-text~="sung"], [data-lyrics-text~="unsung"])
+    [data-lyrics-word] {
+    -webkit-text-fill-color: currentColor !important;
+  }
 }
