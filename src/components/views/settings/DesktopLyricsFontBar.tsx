@@ -79,7 +79,7 @@ export function DesktopLyricsFontBar({
   return (
     <div className="bg-zinc-50 text-sm dark:bg-zinc-800/40">
       <div
-        className={`relative flex min-h-[3.875rem] items-center gap-3 px-4 py-2.5 transition-colors ${
+        className={`relative flex min-h-[4.125rem] items-center gap-3 px-4 py-2.5 transition-colors ${
           disabled ? "opacity-60" : "hover:bg-zinc-100 dark:hover:bg-zinc-800"
         }`}
       >
