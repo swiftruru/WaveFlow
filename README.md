@@ -36,13 +36,19 @@ The feature branches are cut from upstream `main` and rebased onto it from time 
 </p>
 
 <p align="center">
-  <img src="docs/fork/font-picker.gif" width="800" alt="The font picker: stepping through the suggested fonts while the preview follows, switching to the Chinese tab, then searching for a font by name and choosing it" />
+  <img src="docs/fork/font-picker.gif" width="800" alt="The font picker, opened from the font bar under the settings preview: searching for round and choosing two rounded Latin fonts while the preview of the lyrics follows, closing it to see the font and its weights in the bar, then opening it again on the Chinese tab, searching for a font by name and choosing it" />
   <br />
-  <sub>Choosing a font: families sorted by writing system, a search by name, and a preview of the lyrics that follows the selection</sub>
+  <sub>Choosing a font: families sorted by writing system, a search by name, and a preview of the lyrics that follows the selection. The chosen font is shown in a bar under the settings preview, with its weights</sub>
 </p>
 
 <p align="center">
-  <img src="docs/fork/presets.gif" width="800" alt="The desktop lyrics settings: clicking three presets changes the colours, weight and spacing of the preview while the chosen font stays, then the weight, letter spacing and outline sliders change it one at a time" />
+  <img src="docs/fork/font-samples.gif" width="800" alt="The font picker on a Chinese, a Latin, a Japanese and a Korean font in turn: the preview line and the weight samples are drawn in the writing each font was made for, 永 for Chinese, Aa for Latin, あ for Japanese and 가 for Korean" />
+  <br />
+  <sub>Each font is previewed in its own writing system, and each weight it has is drawn in that weight</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/presets.gif" width="800" alt="The desktop lyrics settings: clicking three presets changes the colours, weight and spacing of the preview while the chosen font stays, then the weight, letter spacing and outline sliders change it one at a time, the weight marked in the font bar following the slider" />
   <br />
   <sub>Presets change the look in one click and keep the chosen font; weight, letter spacing and outline can then be adjusted one by one</sub>
 </p>
