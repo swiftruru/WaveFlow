@@ -255,3 +255,110 @@ export function fontDemoLines(
       return [english, "Including you"];
   }
 }
+
+/** How many families each tab holds. */
+export function fontTabCounts(families: FontFamily[]): Record<FontTab, number> {
+  const counts: Record<FontTab, number> = {
+    suggested: 0,
+    zh: 0,
+    ja: 0,
+    ko: 0,
+    latin: 0,
+    all: families.length,
+  };
+  for (const family of families) {
+    if (isSuggestedFont(family)) counts.suggested += 1;
+    if (family.script !== "other") counts[family.script] += 1;
+  }
+  return counts;
+}
+
+/**
+ * One line of the picker's grid. The rows stay one list, which is what
+ * the arrows walk and what a screen reader is told; the lines are how
+ * that list is laid out, several fonts side by side.
+ */
+export type FontLine =
+  | { kind: "header"; group: FontGroup }
+  /** The default font, on a line of its own. `row` is its index. */
+  | { kind: "default"; row: number }
+  /** `count` fonts side by side, from the row `first`. */
+  | { kind: "cards"; first: number; count: number };
+
+/** `rows` laid out `columns` fonts to a line. A heading starts a new
+ *  line, and so does what follows it. */
+export function fontGrid(rows: FontRow[], columns: number): FontLine[] {
+  const lines: FontLine[] = [];
+  let open: { kind: "cards"; first: number; count: number } | null = null;
+  rows.forEach((row, index) => {
+    if (row.kind === "font") {
+      if (open && open.count < columns) {
+        open.count += 1;
+      } else {
+        open = { kind: "cards", first: index, count: 1 };
+        lines.push(open);
+      }
+      return;
+    }
+    open = null;
+    lines.push(
+      row.kind === "header"
+        ? { kind: "header", group: row.group }
+        : { kind: "default", row: index },
+    );
+  });
+  return lines;
+}
+
+/** The line the row `row` is on, or -1. */
+export function fontLineOfRow(lines: FontLine[], row: number): number {
+  return lines.findIndex(
+    (line) =>
+      (line.kind === "default" && line.row === row) ||
+      (line.kind === "cards" &&
+        row >= line.first &&
+        row < line.first + line.count),
+  );
+}
+
+/**
+ * The row an arrow leads to from `row`, or `null` at an edge. `next` and
+ * `previous` follow the reading order, past any heading; `up` and `down`
+ * keep the column, or take the last font of a shorter line.
+ */
+export function fontGridStep(
+  rows: FontRow[],
+  lines: FontLine[],
+  row: number,
+  move: "next" | "previous" | "up" | "down",
+): number | null {
+  if (move === "next" || move === "previous") {
+    const step = move === "next" ? 1 : -1;
+    let found = row + step;
+    while (found >= 0 && found < rows.length && rows[found].kind === "header") {
+      found += step;
+    }
+    return found >= 0 && found < rows.length ? found : null;
+  }
+  const from = fontLineOfRow(lines, row);
+  if (from < 0) return null;
+  const here = lines[from];
+  const column = here.kind === "cards" ? row - here.first : 0;
+  const step = move === "down" ? 1 : -1;
+  for (let at = from + step; at >= 0 && at < lines.length; at += step) {
+    const line = lines[at];
+    if (line.kind === "default") return line.row;
+    if (line.kind === "cards") {
+      return line.first + Math.min(column, line.count - 1);
+    }
+  }
+  return null;
+}
+
+/** A character or two to show one weight of `family` with, in the
+ *  writing it was made for; `null` for a family of symbols. */
+export function fontWeightGlyph(family: FontFamily): string | null {
+  return { zh: "永", ja: "あ", ko: "가", latin: "Aa", other: null }[
+    family.script
+  ];
+}

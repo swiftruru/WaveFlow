@@ -94,6 +94,28 @@ export function pickFontFace(
   return weight < 400 ? (lighter[0] ?? heavier[0]) : (heavier[0] ?? lighter[0]);
 }
 
+/**
+ * The faces of `family` to show its weights with, lightest first: the
+ * upright ones at the width {@link pickFontFace} chooses among, one per
+ * weight.
+ */
+export function fontWeightFaces(family: FontFamily): InstalledFontFace[] {
+  const upright = family.faces.filter((face) => !face.italic);
+  const candidates = upright.length > 0 ? upright : family.faces;
+  if (candidates.length === 0) return [];
+  const off = (face: InstalledFontFace) => Math.abs(face.width - 5);
+  const nearest = Math.min(...candidates.map(off));
+  const seen = new Set<number>();
+  return candidates
+    .filter((face) => off(face) === nearest)
+    .sort((a, b) => a.weight - b.weight)
+    .filter((face) => {
+      if (seen.has(face.weight)) return false;
+      seen.add(face.weight);
+      return true;
+    });
+}
+
 /** The faces loaded in this window, each under the name CSS asks for
  *  it by. */
 const faces = new Map<string, Promise<string>>();
