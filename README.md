@@ -16,14 +16,15 @@
 
 ## What this fork changes
 
-Everything here is about the look of the **desktop lyrics** window. The defaults are upstream's: nothing looks different until one of the new settings is changed.
+Everything here is about how the lyrics are written: their font, size, weight, spacing and colours. The work started with the **desktop lyrics** window and now covers the full-screen lyrics, the side panel and the mini-player as well. The defaults are upstream's: nothing looks different until one of the new settings is changed.
 
-| Branch                                                                                        | What it holds                                                                                                                                                       |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`main`](https://github.com/swiftruru/WaveFlow/tree/main)                                     | A mirror of upstream `main`, with no changes.                                                                                                                       |
-| [`feat/lyrics-text-style`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-text-style) | Weight, letter spacing and line spacing; outline colour; the second row's size and opacity; a soft edge on the sung part of a word; presets that save a whole look. |
-| [`feat/lyrics-fonts`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-fonts)           | On top of the branch above: choosing a font among those installed on the machine, in a picker sorted by writing system with a live preview.                         |
-| `fork-main` (this branch)                                                                     | The two feature branches, plus this notice.                                                                                                                         |
+| Branch                                                                                        | What it holds                                                                                                                                                                                              |
+| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`main`](https://github.com/swiftruru/WaveFlow/tree/main)                                     | A mirror of upstream `main`, with no changes.                                                                                                                                                              |
+| [`feat/lyrics-text-style`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-text-style) | Desktop lyrics: weight, letter spacing and line spacing; outline colour; the second row's size and opacity; a soft edge on the sung part of a word; presets that save a whole look.                        |
+| [`feat/lyrics-fonts`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-fonts)           | On top of the branch above: choosing a font among those installed on the machine, in a picker sorted by writing system with a live preview.                                                                |
+| [`feat/lyrics-surfaces`](https://github.com/swiftruru/WaveFlow/tree/feat/lyrics-surfaces)     | On top of the branch above: the full-screen lyrics, the side panel and the mini-player each keep a font, size, weight, spacing and two colours of their own, set in one Settings card with a tab per view. |
+| `fork-main` (this branch)                                                                     | The three feature branches, plus this notice.                                                                                                                                                              |
 
 The feature branches are cut from upstream `main` and rebased onto it from time to time, so their history may be rewritten.
 
@@ -51,6 +52,18 @@ The feature branches are cut from upstream `main` and rebased onto it from time 
   <img src="docs/fork/presets.gif" width="800" alt="The desktop lyrics settings: clicking three presets changes the colours, weight and spacing of the preview while the chosen font stays, then the weight, letter spacing and outline sliders change it one at a time, the weight marked in the font bar following the slider" />
   <br />
   <sub>Presets change the look in one click and keep the chosen font; weight, letter spacing and outline can then be adjusted one by one</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/lyrics-text.gif" width="800" alt="The Lyrics text card in Settings, with a tab per lyrics view: on the Full screen tab the size slider makes the lines of the preview larger; the Side panel tab shows another font and other colours in a narrow preview; on the Mini-player tab every field says Default until a size is set, and an arrow sets it back; the Desktop lyrics tab holds the desktop lyrics settings" />
+  <br />
+  <sub>One card with a tab per lyrics view: each view keeps its own font, size, weight, spacing and colours, and a field left on Default follows the skin</sub>
+</p>
+
+<p align="center">
+  <img src="docs/fork/full-screen-lyrics.gif" width="574" alt="The full-screen lyrics in a rounded Chinese font, with what is sung in pink: a Chinese line fills in character by character, then an English line word by word" />
+  <br />
+  <sub>The full-screen lyrics with a style of their own: a rounded font, one colour for what is sung and another for what is not</sub>
 </p>
 
 The lyrics in these recordings are the fork author's own.
