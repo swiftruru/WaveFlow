@@ -324,10 +324,13 @@ export function FontPickerModal({
     const sideways = move === "next" || move === "previous";
     if (sideways && query !== "" && !byArrows) return;
     e.preventDefault();
+    // Even an arrow with nowhere to go hands the arrows to the cards: a
+    // search that leaves one line of them has no line above or below,
+    // and its second card would be out of the keyboard's reach.
+    setByArrows(true);
     const next = fontGridStep(rows, lines, activeRow, move);
     if (next === null) return;
     setMoved(next);
-    setByArrows(true);
     virtualizer.scrollToIndex(fontLineOfRow(lines, next));
   };
 
