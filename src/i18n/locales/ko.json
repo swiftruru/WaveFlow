@@ -3258,7 +3258,7 @@
         "updates": "업데이트",
         "diagnostics": "진단",
         "reset": "앱 초기화",
-        "desktopLyrics": "데스크톱 가사",
+        "lyricsText": "가사 글자",
         "stereo": "스테레오 이미지",
         "outputAdvanced": "고급 출력",
         "skin": "스킨",
@@ -3302,7 +3302,7 @@
         "outputAdvanced": "샘플 레이트 및 모노",
         "lyrics": "출처, 번역 및 저장 위치",
         "lyricsDisplay": "가라오케, 가운데 정렬 및 부르는 줄의 색상",
-        "desktopLyrics": "창 위에 띄우는 가사 한 줄",
+        "lyricsText": "화면별 글꼴, 크기, 색",
         "scanning": "새 파일과 중복 항목 찾기",
         "analysis": "곡별 BPM, 라우드니스 및 피크",
         "artwork": "빠진 앨범 커버와 아티스트 사진",
@@ -3392,6 +3392,17 @@
           "amber": "앰버"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "가사 화면마다 글꼴, 크기, 색, 간격을 따로 정할 수 있습니다. ‘기본값’으로 둔 항목은 스킨의 모양을 따릅니다.",
+      "tabsLabel": "가사 화면",
+      "tabs": {
+        "immersive": "전체 화면",
+        "panel": "사이드 패널",
+        "mini": "미니 플레이어"
+      },
+      "resetField": "{{field}}: 기본값으로 되돌리기",
+      "previewLong": "조금 더 긴 줄은 여기서 다음 줄로 넘어가 이어집니다"
     },
     "testTone": {
       "title": "출력 테스트",

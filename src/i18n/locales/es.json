@@ -3332,7 +3332,7 @@
         "updates": "Actualizaciones",
         "diagnostics": "Diagnóstico",
         "reset": "Restablecer la aplicación",
-        "desktopLyrics": "Letras en el escritorio",
+        "lyricsText": "Texto de las letras",
         "stereo": "Imagen estéreo",
         "outputAdvanced": "Salida avanzada",
         "skin": "Estilo",
@@ -3376,7 +3376,7 @@
         "outputAdvanced": "Frecuencia de muestreo y mono",
         "lyrics": "Fuentes, traducción y dónde se guardan",
         "lyricsDisplay": "Karaoke, centrado y color de la línea cantada",
-        "desktopLyrics": "Una línea de letra sobre tus ventanas",
+        "lyricsText": "Fuente, tamaño y colores de cada vista",
         "scanning": "Encontrar archivos nuevos y duplicados",
         "analysis": "BPM, sonoridad y pico de cada pista",
         "artwork": "Portadas de álbumes y fotos de artistas que faltan",
@@ -3466,6 +3466,17 @@
           "amber": "Ámbar"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Cada vista de las letras conserva su fuente, su tamaño, sus colores y su espaciado. Lo que dejes en «Predeterminada» sigue el aspecto de la apariencia.",
+      "tabsLabel": "Vista de las letras",
+      "tabs": {
+        "immersive": "Pantalla completa",
+        "panel": "Panel lateral",
+        "mini": "Minirreproductor"
+      },
+      "resetField": "{{field}}: volver al valor predeterminado",
+      "previewLong": "y una línea más larga, que sigue hasta pasar a la fila siguiente"
     },
     "testTone": {
       "title": "Probar la salida",

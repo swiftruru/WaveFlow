@@ -3258,7 +3258,7 @@
         "updates": "Pembaruan",
         "diagnostics": "Diagnostik",
         "reset": "Atur ulang aplikasi",
-        "desktopLyrics": "Lirik desktop",
+        "lyricsText": "Teks lirik",
         "stereo": "Citra stereo",
         "outputAdvanced": "Keluaran lanjutan",
         "skin": "Gaya antarmuka",
@@ -3302,7 +3302,7 @@
         "outputAdvanced": "Laju sampel dan mono",
         "lyrics": "Sumber, terjemahan, dan tempat penyimpanan",
         "lyricsDisplay": "Karaoke, perataan tengah, dan warna baris yang dinyanyikan",
-        "desktopLyrics": "Satu baris lirik di atas jendela-jendelamu",
+        "lyricsText": "Font, ukuran, dan warna tiap tampilan",
         "scanning": "Temukan berkas baru dan duplikat",
         "analysis": "BPM, kenyaringan, dan puncak tiap lagu",
         "artwork": "Sampul album dan foto artis yang belum ada",
@@ -3392,6 +3392,17 @@
           "amber": "Amber"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Tiap tampilan lirik menyimpan font, ukuran, warna, dan jaraknya sendiri. Yang dibiarkan “Bawaan” mengikuti tampilan skin.",
+      "tabsLabel": "Tampilan lirik",
+      "tabs": {
+        "immersive": "Layar penuh",
+        "panel": "Panel samping",
+        "mini": "Pemutar mini"
+      },
+      "resetField": "{{field}}: kembali ke bawaan",
+      "previewLong": "dan satu baris yang lebih panjang, yang berlanjut sampai turun ke baris berikutnya"
     },
     "testTone": {
       "title": "Uji keluaran",

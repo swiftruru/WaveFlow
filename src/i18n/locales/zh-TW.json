@@ -3258,7 +3258,7 @@
         "updates": "更新",
         "diagnostics": "診斷",
         "reset": "重設應用程式",
-        "desktopLyrics": "桌面歌詞",
+        "lyricsText": "歌詞文字",
         "stereo": "立體聲聲像",
         "outputAdvanced": "進階輸出",
         "skin": "介面風格",
@@ -3302,7 +3302,7 @@
         "outputAdvanced": "取樣率與單聲道",
         "lyrics": "來源、翻譯與儲存位置",
         "lyricsDisplay": "卡拉 OK、置中與正在演唱那一行的顏色",
-        "desktopLyrics": "在視窗上方顯示一行歌詞",
+        "lyricsText": "每個畫面的字型、大小與顏色",
         "scanning": "尋找新檔案和重複項目",
         "analysis": "每首曲目的 BPM、響度和峰值",
         "artwork": "缺少的專輯封面和藝人相片",
@@ -3392,6 +3392,17 @@
           "amber": "琥珀"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "每個歌詞畫面各自保存字型、大小、顏色與間距。維持「預設」的項目沿用外觀主題的樣子。",
+      "tabsLabel": "歌詞畫面",
+      "tabs": {
+        "immersive": "全螢幕",
+        "panel": "側欄",
+        "mini": "迷你播放器"
+      },
+      "resetField": "{{field}}：還原為預設",
+      "previewLong": "再長一點的句子，會在這裡自動換到下一行繼續"
     },
     "testTone": {
       "title": "測試輸出",

@@ -3258,7 +3258,7 @@
         "updates": "更新",
         "diagnostics": "診断",
         "reset": "アプリのリセット",
-        "desktopLyrics": "デスクトップ歌詞",
+        "lyricsText": "歌詞の文字",
         "stereo": "ステレオイメージ",
         "outputAdvanced": "出力の詳細設定",
         "skin": "スキン",
@@ -3302,7 +3302,7 @@
         "outputAdvanced": "サンプリングレートとモノラル",
         "lyrics": "取得元、翻訳、保存先",
         "lyricsDisplay": "カラオケ、中央揃え、歌唱中の行の色",
-        "desktopLyrics": "ウィンドウの上に歌詞を 1 行表示",
+        "lyricsText": "表示ごとのフォント、サイズ、色",
         "scanning": "新しいファイルと重複を検出",
         "analysis": "各曲の BPM、ラウドネス、ピーク",
         "artwork": "不足しているアルバムジャケットとアーティスト写真",
@@ -3392,6 +3392,17 @@
           "amber": "アンバー"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "歌詞の表示ごとに、フォント、サイズ、色、間隔を別々に設定できます。「デフォルト」のままの項目はスキンの見た目に従います。",
+      "tabsLabel": "歌詞の表示",
+      "tabs": {
+        "immersive": "フルスクリーン",
+        "panel": "サイドパネル",
+        "mini": "ミニプレーヤー"
+      },
+      "resetField": "{{field}}：デフォルトに戻す",
+      "previewLong": "もう少し長い行は、ここで次の行に折り返して続きます"
     },
     "testTone": {
       "title": "出力をテスト",

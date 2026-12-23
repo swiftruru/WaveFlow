@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { DesktopLyricsCard } from "../DesktopLyricsCard";
+import { LyricsTextCard } from "../LyricsTextCard";
 import { EstimatedKaraokeCard } from "../EstimatedKaraokeCard";
 import { FullscreenLyricsCenteringCard } from "../FullscreenLyricsCenteringCard";
 import { LyricsExpressiveMotionCard } from "../LyricsExpressiveMotionCard";
@@ -183,11 +183,8 @@ export function LyricsSection({
         <HeldNoteGlowCard />
         <LyricsHighlightColorCard />
       </SettingsGroup>
-      <SettingsGroup
-        id="desktopLyrics"
-        reveal={targetGroup === "desktopLyrics"}
-      >
-        <DesktopLyricsCard />
+      <SettingsGroup id="lyricsText" reveal={targetGroup === "lyricsText"}>
+        <LyricsTextCard />
       </SettingsGroup>
     </section>
   );

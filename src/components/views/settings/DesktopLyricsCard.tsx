@@ -243,9 +243,7 @@ export function DesktopLyricsCard() {
       />
 
       <fieldset disabled={!ready} className="grid gap-3 @xl:grid-cols-2">
-        <legend className="sr-only">
-          {t("settings.organization.groups.desktopLyrics")}
-        </legend>
+        <legend className="sr-only">{t("desktopLyrics.title")}</legend>
         <RangeField
           label={t("settings.desktopLyrics.fontSize")}
           valueText={`${style.fontSize}px`}

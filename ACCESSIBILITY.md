@@ -24,6 +24,7 @@ This page says what WaveFlow does today, what we know does not work well yet, an
 - **Names for controls.** Buttons that show only an icon are given a name in your language for assistive technology; if you find one without, please tell us. Notices such as "added to the queue" or a playback error are announced as they appear.
 - **The mini-player.** Its controls appear when you hover over it and also when the keyboard focus reaches them.
 - **The desktop lyrics window.** It opens without taking the keyboard from the application you are using. Once locked, it lets every click through to what is underneath; you unlock it from the tray icon, the "⋯" menu of the player bar, or Settings, and it always opens unlocked. Its text size goes from 20 to 72 pixels, with its colours, outline and background of your choosing.
+- **Lyrics text.** The full-screen lyrics, the lyrics panel and the mini-player each have their own font, text size, weight, letter spacing, line height and colours, in Settings → Lyrics → Lyrics text. The sung line goes up to 72 pixels full screen, 40 in the panel and 32 in the mini-player. High contrast overrides the colours chosen there.
 - **A calmer skin.** Studio is the flattest of the six skins. If a skin ever leaves the window unusable, starting WaveFlow with `--safe-mode` opens it in Studio.
 
 ## Priorities

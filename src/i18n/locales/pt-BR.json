@@ -3337,7 +3337,7 @@
         "updates": "Atualizações",
         "diagnostics": "Diagnóstico",
         "reset": "Redefinir o aplicativo",
-        "desktopLyrics": "Letra na área de trabalho",
+        "lyricsText": "Texto da letra",
         "stereo": "Imagem estéreo",
         "outputAdvanced": "Saída avançada",
         "skin": "Estilo",
@@ -3381,7 +3381,7 @@
         "outputAdvanced": "Taxa de amostragem e mono",
         "lyrics": "Fontes, tradução e onde são salvas",
         "lyricsDisplay": "Karaokê, centralização e cor da linha cantada",
-        "desktopLyrics": "Uma linha da letra por cima das suas janelas",
+        "lyricsText": "Fonte, tamanho e cores de cada exibição",
         "scanning": "Encontrar arquivos novos e duplicados",
         "analysis": "BPM, loudness e pico de cada faixa",
         "artwork": "Capas de álbuns e fotos de artistas que faltam",
@@ -3471,6 +3471,17 @@
           "amber": "Âmbar"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Cada exibição da letra mantém sua própria fonte, tamanho, cores e espaçamentos. O que ficar em “Padrão” segue o visual da skin.",
+      "tabsLabel": "Exibição da letra",
+      "tabs": {
+        "immersive": "Tela cheia",
+        "panel": "Painel lateral",
+        "mini": "Mini-player"
+      },
+      "resetField": "{{field}}: voltar ao padrão",
+      "previewLong": "e uma linha mais longa, que continua até passar para a linha de baixo"
     },
     "testTone": {
       "title": "Testar a saída",

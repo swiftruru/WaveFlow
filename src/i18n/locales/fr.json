@@ -3332,7 +3332,7 @@
         "updates": "Mises à jour",
         "diagnostics": "Diagnostics",
         "reset": "Réinitialisation de l'application",
-        "desktopLyrics": "Paroles sur le bureau",
+        "lyricsText": "Texte des paroles",
         "stereo": "Image stéréo",
         "outputAdvanced": "Sortie avancée",
         "skin": "Habillage",
@@ -3376,7 +3376,7 @@
         "outputAdvanced": "Fréquence d'échantillonnage et mono",
         "lyrics": "Sources, traduction et enregistrement",
         "lyricsDisplay": "Karaoké, centrage et couleur du texte chanté",
-        "desktopLyrics": "Une ligne de paroles par-dessus vos fenêtres",
+        "lyricsText": "Police, taille et couleurs de chaque affichage",
         "scanning": "Trouver les nouveaux fichiers et les doublons",
         "analysis": "BPM, niveau sonore et crête de chaque titre",
         "artwork": "Pochettes d'albums et photos d'artistes manquantes",
@@ -3466,6 +3466,17 @@
           "amber": "Ambre"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Chaque affichage des paroles garde sa police, sa taille, ses couleurs et ses espacements. Ce qui reste sur « Par défaut » suit l'apparence de l'habillage.",
+      "tabsLabel": "Affichage des paroles",
+      "tabs": {
+        "immersive": "Plein écran",
+        "panel": "Panneau latéral",
+        "mini": "Mini-lecteur"
+      },
+      "resetField": "{{field}} : revenir à la valeur par défaut",
+      "previewLong": "et une ligne plus longue, qui continue jusqu'à passer à la ligne suivante"
     },
     "testTone": {
       "title": "Tester la sortie",

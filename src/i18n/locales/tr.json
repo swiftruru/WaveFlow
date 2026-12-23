@@ -3261,7 +3261,7 @@
         "updates": "Güncellemeler",
         "diagnostics": "Tanılama",
         "reset": "Uygulamayı sıfırla",
-        "desktopLyrics": "Masaüstü şarkı sözleri",
+        "lyricsText": "Şarkı sözü yazısı",
         "stereo": "Stereo görüntü",
         "outputAdvanced": "Gelişmiş çıkış",
         "skin": "Arayüz stili",
@@ -3305,7 +3305,7 @@
         "outputAdvanced": "Örnekleme hızı ve mono",
         "lyrics": "Kaynaklar, çeviri ve kayıt yeri",
         "lyricsDisplay": "Karaoke, ortalama ve söylenen satırın rengi",
-        "desktopLyrics": "Pencerelerinin üzerinde bir satır şarkı sözü",
+        "lyricsText": "Her görünümün yazı tipi, boyutu ve renkleri",
         "scanning": "Yeni dosyaları ve yinelenenleri bul",
         "analysis": "Her parçanın BPM, ses yüksekliği ve tepe değeri",
         "artwork": "Eksik albüm kapakları ve sanatçı fotoğrafları",
@@ -3395,6 +3395,17 @@
           "amber": "Kehribar"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Her şarkı sözü görünümü kendi yazı tipini, boyutunu, renklerini ve aralıklarını saklar. “Varsayılan” olarak bıraktıkların görünümün kendi stilini izler.",
+      "tabsLabel": "Şarkı sözü görünümü",
+      "tabs": {
+        "immersive": "Tam ekran",
+        "panel": "Yan panel",
+        "mini": "Mini oynatıcı"
+      },
+      "resetField": "{{field}}: varsayılana dön",
+      "previewLong": "ve bir alt satıra geçene kadar devam eden daha uzun bir satır"
     },
     "testTone": {
       "title": "Çıkışı test et",

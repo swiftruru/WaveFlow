@@ -3261,7 +3261,7 @@
         "updates": "Updates",
         "diagnostics": "Diagnostics",
         "reset": "Reset application",
-        "desktopLyrics": "Desktop lyrics",
+        "lyricsText": "Lyrics text",
         "stereo": "Stereo image",
         "outputAdvanced": "Advanced output",
         "skin": "Skin",
@@ -3305,7 +3305,7 @@
         "outputAdvanced": "Sample rate and mono",
         "lyrics": "Sources, translation and where they are saved",
         "lyricsDisplay": "Karaoke, centring and the colour of the sung line",
-        "desktopLyrics": "A line of lyrics over your windows",
+        "lyricsText": "Font, size and colours of each lyrics view",
         "scanning": "Find new files and duplicates",
         "analysis": "BPM, loudness and peak of each track",
         "artwork": "Missing album covers and artist photos",
@@ -3395,6 +3395,17 @@
           "amber": "Amber"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Each lyrics view keeps its own font, size, colours and spacing. What you leave on Default follows the skin.",
+      "tabsLabel": "Lyrics view",
+      "tabs": {
+        "immersive": "Full screen",
+        "panel": "Side panel",
+        "mini": "Mini-player"
+      },
+      "resetField": "{{field}}: back to default",
+      "previewLong": "and a longer line that keeps going until it wraps onto the next row"
     },
     "testTone": {
       "title": "Test the output",

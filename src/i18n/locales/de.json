@@ -3261,7 +3261,7 @@
         "updates": "Updates",
         "diagnostics": "Diagnose",
         "reset": "Anwendung zurücksetzen",
-        "desktopLyrics": "Desktop-Songtext",
+        "lyricsText": "Songtext-Schrift",
         "stereo": "Stereobild",
         "outputAdvanced": "Erweiterte Ausgabe",
         "skin": "Oberflächenstil",
@@ -3305,7 +3305,7 @@
         "outputAdvanced": "Abtastrate und Mono",
         "lyrics": "Quellen, Übersetzung und Speicherort",
         "lyricsDisplay": "Karaoke, Zentrierung und Farbe der gesungenen Zeile",
-        "desktopLyrics": "Eine Songtextzeile über deinen Fenstern",
+        "lyricsText": "Schrift, Größe und Farben jeder Ansicht",
         "scanning": "Neue Dateien und Duplikate finden",
         "analysis": "BPM, Lautheit und Peak jedes Titels",
         "artwork": "Fehlende Albumcover und Künstlerfotos",
@@ -3395,6 +3395,17 @@
           "amber": "Bernstein"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Jede Songtext-Ansicht behält ihre eigene Schrift, Größe, Farben und Abstände. Was auf „Standard“ bleibt, folgt dem Skin.",
+      "tabsLabel": "Songtext-Ansicht",
+      "tabs": {
+        "immersive": "Vollbild",
+        "panel": "Seitenleiste",
+        "mini": "Mini-Player"
+      },
+      "resetField": "{{field}}: zurück zum Standard",
+      "previewLong": "und eine längere Zeile, die weiterläuft, bis sie in die nächste Reihe umbricht"
     },
     "testTone": {
       "title": "Ausgabe testen",

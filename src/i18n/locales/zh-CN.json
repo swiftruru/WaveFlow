@@ -3258,7 +3258,7 @@
         "updates": "更新",
         "diagnostics": "诊断",
         "reset": "重置应用",
-        "desktopLyrics": "桌面歌词",
+        "lyricsText": "歌词文字",
         "stereo": "立体声声像",
         "outputAdvanced": "高级输出",
         "skin": "界面风格",
@@ -3302,7 +3302,7 @@
         "outputAdvanced": "采样率与单声道",
         "lyrics": "来源、翻译与保存位置",
         "lyricsDisplay": "卡拉OK、居中与当前演唱行的颜色",
-        "desktopLyrics": "在窗口上方显示一行歌词",
+        "lyricsText": "每个画面的字体、大小和颜色",
         "scanning": "查找新文件和重复项",
         "analysis": "每首曲目的 BPM、响度和峰值",
         "artwork": "缺失的专辑封面和艺人照片",
@@ -3392,6 +3392,17 @@
           "amber": "琥珀"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "每个歌词画面各自保存字体、大小、颜色和间距。保持“默认”的项目沿用皮肤的外观。",
+      "tabsLabel": "歌词画面",
+      "tabs": {
+        "immersive": "全屏",
+        "panel": "侧边栏",
+        "mini": "迷你播放器"
+      },
+      "resetField": "{{field}}：恢复默认",
+      "previewLong": "再长一点的句子，会在这里自动换到下一行继续"
     },
     "testTone": {
       "title": "测试输出",

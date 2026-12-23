@@ -3335,7 +3335,7 @@
         "updates": "Aggiornamenti",
         "diagnostics": "Diagnostica",
         "reset": "Ripristino dell'applicazione",
-        "desktopLyrics": "Testi sul desktop",
+        "lyricsText": "Aspetto dei testi",
         "stereo": "Immagine stereo",
         "outputAdvanced": "Uscita avanzata",
         "skin": "Skin",
@@ -3379,7 +3379,7 @@
         "outputAdvanced": "Frequenza di campionamento e mono",
         "lyrics": "Fonti, traduzione e salvataggio",
         "lyricsDisplay": "Karaoke, centratura e colore della riga cantata",
-        "desktopLyrics": "Una riga di testo sopra le tue finestre",
+        "lyricsText": "Carattere, dimensione e colori di ogni vista",
         "scanning": "Trovare nuovi file e duplicati",
         "analysis": "BPM, intensità sonora e picco di ogni brano",
         "artwork": "Copertine degli album e foto degli artisti mancanti",
@@ -3469,6 +3469,17 @@
           "amber": "Ambra"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Ogni vista dei testi mantiene il proprio carattere, la dimensione, i colori e le spaziature. Ciò che resta su «Predefinito» segue la skin.",
+      "tabsLabel": "Vista dei testi",
+      "tabs": {
+        "immersive": "Schermo intero",
+        "panel": "Pannello laterale",
+        "mini": "Mini-player"
+      },
+      "resetField": "{{field}}: torna al valore predefinito",
+      "previewLong": "e una riga più lunga, che continua finché non va a capo"
     },
     "testTone": {
       "title": "Prova l'uscita",

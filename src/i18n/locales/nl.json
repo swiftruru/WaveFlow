@@ -3261,7 +3261,7 @@
         "updates": "Updates",
         "diagnostics": "Diagnostiek",
         "reset": "App resetten",
-        "desktopLyrics": "Songtekst op bureaublad",
+        "lyricsText": "Tekst van de songtekst",
         "stereo": "Stereobeeld",
         "outputAdvanced": "Geavanceerde uitvoer",
         "skin": "Skin",
@@ -3305,7 +3305,7 @@
         "outputAdvanced": "Samplefrequentie en mono",
         "lyrics": "Bronnen, vertaling en opslag",
         "lyricsDisplay": "Karaoke, centrering en kleur van de gezongen regel",
-        "desktopLyrics": "Een regel songtekst boven je vensters",
+        "lyricsText": "Lettertype, grootte en kleuren per weergave",
         "scanning": "Nieuwe bestanden en duplicaten vinden",
         "analysis": "BPM, luidheid en piek van elk nummer",
         "artwork": "Ontbrekende albumhoezen en artiestfoto's",
@@ -3395,6 +3395,17 @@
           "amber": "Amber"
         }
       }
+    },
+    "lyricsText": {
+      "subtitle": "Elke songtekstweergave houdt een eigen lettertype, grootte, kleuren en afstanden. Wat op ‘Standaard’ blijft staan, volgt de skin.",
+      "tabsLabel": "Songtekstweergave",
+      "tabs": {
+        "immersive": "Volledig scherm",
+        "panel": "Zijpaneel",
+        "mini": "Mini-speler"
+      },
+      "resetField": "{{field}}: terug naar standaard",
+      "previewLong": "en een langere regel die doorloopt tot hij op de volgende rij verdergaat"
     },
     "testTone": {
       "title": "Uitvoer testen",
