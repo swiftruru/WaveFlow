@@ -13,6 +13,7 @@ import { DEFAULT_SKIN_ID, type SkinId } from "./skins";
 import { DEFAULT_THEME_ID } from "./themes";
 import type { BioLanguage, BioSource } from "./tauri/integration";
 import type { LyricsDestination, LyricsProvider } from "./tauri/lyrics";
+import type { LyricsTextStyle } from "./lyricsTextStyle";
 import type { DsdPrecisionTaps, ReplayGainMode } from "./tauri/player";
 import type { ShortcutAction } from "./shortcuts";
 import type { GlobalShortcutAction } from "./tauri/globalShortcuts";
@@ -57,6 +58,21 @@ function setting<T>(
 ): SettingDefinition<T> {
   return { category, scope, valueType, defaultValue, labelKey };
 }
+
+/**
+ * A lyrics view's text style with nothing set: the view as its skin draws
+ * it. The immersive column, the side panel and the mini-player each keep
+ * a style of their own, and all three start here.
+ */
+const UNSET_LYRICS_TEXT: LyricsTextStyle = {
+  fontFamily: "",
+  fontSize: null,
+  fontWeight: null,
+  letterSpacing: null,
+  lineHeight: null,
+  textColor: null,
+  highlightColor: null,
+};
 
 /** The player-bar buttons, in the order their card lists them. */
 const PLAYER_BAR_BUTTON_LABEL = "settings.playerBarLayout.title";
@@ -743,6 +759,28 @@ export const SETTINGS = {
       showProgress: false,
     },
     "desktopLyrics.title",
+  ),
+  /** One JSON row each, seven fields; each field that is set counts. */
+  "ui.immersive_lyrics_style": setting<LyricsTextStyle>(
+    "media",
+    "profile",
+    "json",
+    UNSET_LYRICS_TEXT,
+    "settings.lyricsText.tabs.immersive",
+  ),
+  "ui.panel_lyrics_style": setting<LyricsTextStyle>(
+    "media",
+    "profile",
+    "json",
+    UNSET_LYRICS_TEXT,
+    "settings.lyricsText.tabs.panel",
+  ),
+  "ui.mini_lyrics_style": setting<LyricsTextStyle>(
+    "media",
+    "profile",
+    "json",
+    UNSET_LYRICS_TEXT,
+    "settings.lyricsText.tabs.mini",
   ),
 
   // ---- Connections -----------------------------------------------------

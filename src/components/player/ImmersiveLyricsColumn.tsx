@@ -26,6 +26,8 @@ import {
 import { useLyricsLocalization } from "../../hooks/useLyricsLocalization";
 import { useLyricsExpressiveMotion } from "../../hooks/useLyricsExpressiveMotion";
 import { useReducedFollowMotion } from "../../hooks/usePrefersReducedMotion";
+import { useLyricsTextAttributes } from "../../hooks/useLyricsTextStyle";
+import { lyricsLineState } from "../../lib/lyricsTextStyle";
 import {
   LYRICS_WORD_LIFT_CLASS,
   LYRICS_WORD_LIFT_TRANSITION,
@@ -134,6 +136,9 @@ export function ImmersiveLyricsColumn({
   const heldNotes = useHeldNoteGlow();
   const highlightColor = lyricsHighlightColor(highlightId, activeIndex);
   const overlapColor = lyricsHighlightColor(highlightId, overlapIndex);
+  // The user's own text style for this view, when they set one (Settings
+  // → Lyrics). Where it sets the sung colour, that outranks the pastel.
+  const lyricsText = useLyricsTextAttributes("immersive");
   const lineRefs = useRef<Array<HTMLLIElement | null>>([]);
   // Ref for the word currently being sung — attached to that word only,
   // so moving it is what tells the hook to sweep the next one (issue #491).
@@ -234,6 +239,7 @@ export function ImmersiveLyricsColumn({
           // Browsing, every line reads sharp (the skins' blur is lifted).
           data-lyrics-browsing={follow.browsing ? "" : undefined}
           className="flex-1 overflow-y-auto px-8 scroll-smooth"
+          {...lyricsText}
         >
           <div className="max-w-3xl mx-auto">
             {isFetching && !payload ? (
@@ -286,7 +292,7 @@ export function ImmersiveLyricsColumn({
                 }
               />
             ) : isSynced ? (
-              <ul className="py-[40vh] space-y-6">
+              <ul data-lyrics-lines className="py-[40vh] space-y-6">
                 {activeInterlude?.afterIndex === -1 && (
                   <InterludeRow
                     progress={activeInterlude.progress}
@@ -351,6 +357,7 @@ export function ImmersiveLyricsColumn({
                           // objects, so in a left-to-right block an Arabic
                           // line's words would be laid out backwards.
                           dir="auto"
+                          data-lyrics-line={lyricsLineState(isActive, isPast)}
                           onClick={() => seekLine(line)}
                           className={`block w-full text-3xl md:text-4xl font-bold leading-snug cursor-pointer transition-all select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 rounded ${
                             align
@@ -425,6 +432,9 @@ export function ImmersiveLyricsColumn({
                                       }}
                                     >
                                       <span
+                                        data-lyrics-word={
+                                          wState === "past" ? "sung" : "unsung"
+                                        }
                                         style={{
                                           opacity:
                                             wState === "past"
@@ -557,7 +567,10 @@ export function ImmersiveLyricsColumn({
                 })}
               </ul>
             ) : (
-              <p className="text-2xl leading-relaxed text-white/90 whitespace-pre-line pt-16 pb-[40vh] text-center">
+              <p
+                data-lyrics-plain
+                className="text-2xl leading-relaxed text-white/90 whitespace-pre-line pt-16 pb-[40vh] text-center"
+              >
                 {staticText ?? payload.content}
               </p>
             )}
@@ -600,7 +613,10 @@ function InterludeRow({
   align: string;
 }) {
   return (
-    <li className={`text-3xl md:text-4xl text-white ${align}`}>
+    <li
+      data-lyrics-line="active"
+      className={`text-3xl md:text-4xl text-white ${align}`}
+    >
       <InterludeDots progress={progress} />
     </li>
   );

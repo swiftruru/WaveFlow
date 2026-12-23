@@ -44,6 +44,8 @@ import {
   lyricsWordTransform,
 } from "../../lib/lyricsLine";
 import { shareableLyricLines } from "../../lib/lyricsCard";
+import { useLyricsTextAttributes } from "../../hooks/useLyricsTextStyle";
+import { lyricsLineState } from "../../lib/lyricsTextStyle";
 import { BackgroundVocals, InterludeDots } from "../player/LyricsVoiceParts";
 import { LyricsResumeButton } from "../player/LyricsResumeButton";
 import { useLyricsFollow } from "../../hooks/useLyricsFollow";
@@ -207,6 +209,9 @@ export function LyricsPanel({
   const reducedMotion = useReducedFollowMotion();
   const liftWords = expressiveMotion && !reducedMotion;
   const containerRef = useRef<HTMLDivElement | null>(null);
+  // The user's own text style for this view, when they set one (Settings
+  // → Lyrics).
+  const lyricsText = useLyricsTextAttributes("panel");
   const follow = useLyricsFollow({
     containerRef,
     lineRefs,
@@ -383,6 +388,7 @@ export function LyricsPanel({
           // Browsing, every line reads sharp (the skins' blur is lifted).
           data-lyrics-browsing={follow.browsing ? "" : undefined}
           className="flex-1 overflow-y-auto px-6 py-4"
+          {...lyricsText}
         >
           {currentTrack == null ? (
             <EmptyState
@@ -424,7 +430,7 @@ export function LyricsPanel({
               )}
             </>
           ) : isSynced ? (
-            <ul className="space-y-3 py-32">
+            <ul data-lyrics-lines className="space-y-3 py-32">
               {activeInterlude?.afterIndex === -1 && (
                 <PanelInterlude progress={activeInterlude.progress} />
               )}
@@ -466,6 +472,7 @@ export function LyricsPanel({
                         // left-to-right block an Arabic line's words would
                         // be laid out backwards.
                         dir="auto"
+                        data-lyrics-line={lyricsLineState(isActive, isPast)}
                         onClick={() => handleSeekToLine(line)}
                         className={`block w-full ${align} ${lyricsLineClass(isActive, isPast)}`}
                       >
@@ -480,6 +487,9 @@ export function LyricsPanel({
                               // character).
                               <Fragment key={wi}>
                                 <span
+                                  data-lyrics-word={
+                                    wi <= lineWordIndex ? "sung" : "unsung"
+                                  }
                                   className={`${
                                     wi === lineWordIndex
                                       ? "text-pink-500 dark:text-pink-400"
@@ -596,7 +606,10 @@ export function LyricsPanel({
               })}
             </ul>
           ) : (
-            <p className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-200 whitespace-pre-line">
+            <p
+              data-lyrics-plain
+              className="text-sm leading-relaxed text-zinc-700 dark:text-zinc-200 whitespace-pre-line"
+            >
               {isRadio ? radioPlainText : payload.content}
             </p>
           )}
@@ -811,7 +824,10 @@ function PanelInterlude({
   align?: string;
 }) {
   return (
-    <li className={`text-base text-zinc-500 dark:text-zinc-400 ${align}`}>
+    <li
+      data-lyrics-line="active"
+      className={`text-base text-zinc-500 dark:text-zinc-400 ${align}`}
+    >
       <InterludeDots progress={progress} />
     </li>
   );

@@ -1,0 +1,139 @@
+/* The user's own text style for a lyrics view: the immersive column, the
+   side panel, the mini-player (`lib/lyricsTextStyle.ts`).
+
+   A view's root carries `data-lyrics-text`, one word per field the user
+   set, and the value of each in a custom property. A rule here is switched
+   on by its word, so a field left unset leaves the view to its skin, and a
+   style with nothing set matches nothing in this file.
+
+   In a layer, and every declaration important. The skins draw these same
+   lines with long selectors and `!important` of their own (a size, a
+   weight, a colour, per skin and per distance from the sung line), and
+   they are unlayered. Among important declarations the cascade puts a
+   layered one above an unlayered one whatever their selectors, so one
+   short rule here stands over every skin's rule for the property it
+   sets, without naming a skin and without a skin knowing of it. What a
+   skin does that is not one of these properties (the blur of the lines
+   around the sung one, their opacity, the zoom of the sung line) is left
+   to it. */
+@layer lyrics-text-style {
+  /* What a view keeps of the sung line's size for its other lines. */
+  [data-lyrics-surface] {
+    --wf-lyrics-rest: 1;
+    --wf-lyrics-reading: calc(2 / 3);
+    --wf-lyrics-next-alpha: 100%;
+    --wf-lyrics-past-alpha: 55%;
+  }
+  [data-lyrics-surface="immersive"] {
+    --wf-lyrics-next-alpha: 70%;
+    --wf-lyrics-past-alpha: 40%;
+  }
+  [data-lyrics-surface="panel"] {
+    --wf-lyrics-reading: calc(7 / 8);
+  }
+  [data-lyrics-surface="mini"] {
+    --wf-lyrics-rest: calc(11 / 15);
+    --wf-lyrics-next-alpha: 55%;
+    --wf-lyrics-past-alpha: 30%;
+  }
+  /* The fluid layout's panel sets its sung line a size above the others,
+     and tells the lines apart by opacity and blur, not by tone. */
+  :root[data-layout="fluid"] [data-lyrics-surface="panel"] {
+    --wf-lyrics-rest: calc(6 / 7);
+    --wf-lyrics-past-alpha: 100%;
+  }
+
+  /* ── The font ─────────────────────────────────────────────── */
+  [data-lyrics-text~="font"] [data-lyrics-line],
+  [data-lyrics-text~="font"] [data-lyrics-plain] {
+    font-family: var(--wf-lyrics-font) !important;
+  }
+
+  /* ── The size: the sung line's, the others by their share ─── */
+  [data-lyrics-text~="size"] [data-lyrics-line="active"] {
+    font-size: var(--wf-lyrics-size) !important;
+  }
+  [data-lyrics-text~="size"]
+    [data-lyrics-line]:not([data-lyrics-line="active"]) {
+    font-size: calc(var(--wf-lyrics-size) * var(--wf-lyrics-rest)) !important;
+  }
+  /* A reading under a line (romanization, translation, backing vocals, a
+     companion line) keeps its share of the sung line, in any line. */
+  [data-lyrics-text~="size"] [data-lyrics-line] .wf-lyrics-reading {
+    font-size: calc(
+      var(--wf-lyrics-size) * var(--wf-lyrics-reading)
+    ) !important;
+  }
+  [data-lyrics-text~="size"] [data-lyrics-plain] {
+    font-size: var(--wf-lyrics-plain-size) !important;
+  }
+
+  /* ── Weight, letter spacing, line height ──────────────────── */
+  [data-lyrics-text~="weight"] [data-lyrics-line],
+  [data-lyrics-text~="weight"] [data-lyrics-plain] {
+    font-weight: var(--wf-lyrics-weight) !important;
+  }
+  [data-lyrics-text~="spacing"] [data-lyrics-line],
+  [data-lyrics-text~="spacing"] [data-lyrics-plain] {
+    letter-spacing: var(--wf-lyrics-spacing) !important;
+  }
+  [data-lyrics-text~="leading"] [data-lyrics-line],
+  [data-lyrics-text~="leading"] [data-lyrics-plain] {
+    line-height: var(--wf-lyrics-leading) !important;
+  }
+  /* The space between two lines, which Tailwind's `space-y-*` puts under
+     each line but the last. */
+  [data-lyrics-text~="gap"] [data-lyrics-lines] > li:not(:last-child) {
+    margin-block-end: var(--wf-lyrics-gap) !important;
+  }
+
+  /* ── The two colours ──────────────────────────────────────────
+     Not in high contrast, which overrides a chosen lyrics colour for the
+     same reason it overrides the pastels (`.wf-lyrics-highlight`): that
+     mode is about legibility alone. */
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="sung"]
+    [data-lyrics-line="active"],
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="sung"]
+    [data-lyrics-word="sung"] {
+    color: var(--wf-lyrics-sung) !important;
+  }
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="unsung"]
+    [data-lyrics-line="next"] {
+    color: color-mix(
+      in srgb,
+      var(--wf-lyrics-unsung) var(--wf-lyrics-next-alpha),
+      transparent
+    ) !important;
+  }
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="unsung"]
+    [data-lyrics-line="past"] {
+    color: color-mix(
+      in srgb,
+      var(--wf-lyrics-unsung) var(--wf-lyrics-past-alpha),
+      transparent
+    ) !important;
+  }
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="unsung"]
+    [data-lyrics-word="unsung"],
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="unsung"]
+    [data-lyrics-plain] {
+    color: var(--wf-lyrics-unsung) !important;
+  }
+  /* A word in a colour of its own is at full strength: the views dim the
+     words of the sung line by opacity, which is how one colour tells sung
+     from unsung, and two colours already do. */
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="sung"]
+    [data-lyrics-word="sung"],
+  :root:not([data-contrast="high"])
+    [data-lyrics-text~="unsung"]
+    [data-lyrics-word="unsung"] {
+    opacity: 1 !important;
+  }
+}

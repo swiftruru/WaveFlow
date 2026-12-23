@@ -182,6 +182,14 @@ import {
   parseStyle,
   type DesktopLyricsStyle,
 } from "../../../hooks/useDesktopLyricsStyle";
+import {
+  LYRICS_TEXT_FIELDS,
+  LYRICS_TEXT_STYLE_EVENTS,
+  LYRICS_TEXT_STYLE_KEYS,
+  UNSET_LYRICS_TEXT_STYLE,
+  parseLyricsTextStyle,
+  type LyricsSurface,
+} from "../../../lib/lyricsTextStyle";
 import { ARTIST_HERO_EVENT } from "../../../hooks/useArtistHero";
 import { DETAIL_RATING_COLUMN_EVENT } from "../../../hooks/useDetailRatingColumn";
 import { HIDDEN_KPIS_EVENT, parseHidden } from "../../../hooks/useHiddenKpis";
@@ -621,6 +629,34 @@ const DESKTOP_LYRICS_FIELD_LABELS: Record<keyof DesktopLyricsStyle, string> = {
   showProgress: "settings.desktopLyrics.showProgress",
   hideOnPause: "settings.desktopLyrics.hideOnPause",
 };
+
+/** A lyrics view's text style: one row, each field that is set counted. */
+function lyricsTextStyle(surface: LyricsSurface): SettingAccessor {
+  const key = LYRICS_TEXT_STYLE_KEYS[surface];
+  return {
+    inspect: async (ctx) => {
+      const style = parseLyricsTextStyle(
+        surface,
+        await getProfileSetting(key, ctx.profileId),
+      );
+      // Under the view's name, counted once per field: the three views
+      // and the desktop lyrics have the same fields, and "Font size"
+      // alone would not say whose.
+      return LYRICS_TEXT_FIELDS.filter(
+        (field) => style[field] !== UNSET_LYRICS_TEXT_STYLE[field],
+      ).map(() => SETTINGS[key].labelKey);
+    },
+    reset: async (ctx) => {
+      await setProfileSetting(
+        key,
+        JSON.stringify(UNSET_LYRICS_TEXT_STYLE),
+        "json",
+        ctx.profileId,
+      );
+      window.dispatchEvent(new CustomEvent(LYRICS_TEXT_STYLE_EVENTS[surface]));
+    },
+  };
+}
 
 function playerBarButton(
   key: (typeof PLAYER_BAR_LAYOUT_KEYS)[keyof typeof PLAYER_BAR_LAYOUT_KEYS],
@@ -1100,6 +1136,10 @@ const ACCESSORS: Record<SettingKey, SettingAccessor> = {
       window.dispatchEvent(new CustomEvent(DESKTOP_LYRICS_STYLE_EVENT));
     },
   },
+
+  "ui.immersive_lyrics_style": lyricsTextStyle("immersive"),
+  "ui.panel_lyrics_style": lyricsTextStyle("panel"),
+  "ui.mini_lyrics_style": lyricsTextStyle("mini"),
 
   // ---- Connections -----------------------------------------------------
   "network.offline_mode": command(

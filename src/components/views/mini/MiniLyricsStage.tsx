@@ -11,12 +11,17 @@ import { Fragment, useEffect, useRef } from "react";
 import { useKaraokeWordFill } from "../../../hooks/useKaraokeWordFill";
 import { wordSeparators } from "../../../lib/tauri/lyrics";
 import { LyricsSourceLink } from "../../common/LyricsSourceLink";
+import { useLyricsTextAttributes } from "../../../hooks/useLyricsTextStyle";
+import { lyricsLineState } from "../../../lib/lyricsTextStyle";
 
 /** Fades the first and last lines out instead of slicing them in half. */
 /** The interlude dots, at the mini-player's active-line size. */
 function MiniInterlude({ progress }: { progress: number }) {
   return (
-    <li className="text-center text-[15px] text-white">
+    <li
+      data-lyrics-line="active"
+      className="text-center text-[15px] text-white"
+    >
       <InterludeDots progress={progress} />
     </li>
   );
@@ -83,6 +88,9 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
   const { id: highlightId } = useLyricsHighlightColor();
   const highlightColor = lyricsHighlightColor(highlightId, activeIndex);
   const overlapColor = lyricsHighlightColor(highlightId, overlapIndex);
+  // The user's own text style for this view, when they set one (Settings
+  // → Lyrics): it reaches this window the way the colour above does.
+  const lyricsText = useLyricsTextAttributes("mini");
 
   // Auto-scroll is view-local by the hook's contract: it owns
   // `activeIndex`, each consumer scrolls its own nodes. This one has its
@@ -139,7 +147,7 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
       )}
       <div className="pointer-events-none absolute inset-0 bg-black/35" />
 
-      <div className="relative h-full">
+      <div className="relative h-full" {...lyricsText}>
         {currentTrack == null ? (
           message(t("lyrics.noTrack"))
         ) : isFetching && !payload ? (
@@ -148,6 +156,7 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
           message(t("lyrics.fetchError"))
         ) : isSynced && lrcLines.length > 0 ? (
           <ul
+            data-lyrics-lines
             className="h-full overflow-y-auto scrollbar-hide px-3 space-y-2"
             style={{ maskImage: LYRICS_MASK, WebkitMaskImage: LYRICS_MASK }}
           >
@@ -195,6 +204,7 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
                       // left-to-right block an Arabic line's words would
                       // be laid out backwards.
                       dir="auto"
+                      data-lyrics-line={lyricsLineState(isActive, isPast)}
                       onClick={() => seekToLine(line)}
                       className={`block w-full rounded text-center leading-snug transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/70 ${
                         isActive
@@ -227,6 +237,9 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
                                   the whole line on WebKit
                                   (`LYRICS_WORD_TRANSITION`). */}
                                   <span
+                                    data-lyrics-word={
+                                      wi < lineWordIndex ? "sung" : "unsung"
+                                    }
                                     style={{
                                       opacity:
                                         wi < lineWordIndex
@@ -265,7 +278,7 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
                         <span
                           key={ci}
                           dir="auto"
-                          className="block text-[10px] font-normal opacity-80"
+                          className="wf-lyrics-reading block text-[10px] font-normal opacity-80"
                         >
                           {companion}
                         </span>
@@ -275,7 +288,7 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
                           reading={line.background}
                           active={isActive}
                           activeWordIndex={lineBackgroundWordIndex}
-                          className="text-[10px] font-normal"
+                          className="wf-lyrics-reading text-[10px] font-normal"
                         />
                       )}
                     </button>
@@ -293,7 +306,10 @@ export function MiniLyricsStage({ artworkUrl }: { artworkUrl: string | null }) {
             className="h-full overflow-y-auto scrollbar-hide px-3 py-3"
             style={{ maskImage: LYRICS_MASK, WebkitMaskImage: LYRICS_MASK }}
           >
-            <p className="text-center text-xs leading-relaxed text-white/80 whitespace-pre-line">
+            <p
+              data-lyrics-plain
+              className="text-center text-xs leading-relaxed text-white/80 whitespace-pre-line"
+            >
               {plainText}
             </p>
           </div>

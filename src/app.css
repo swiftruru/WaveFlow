@@ -499,6 +499,9 @@ input[inputmode="decimal"] {
    rule: it is the skin recovery lands on, so nothing in it may cost a
    frame without a GPU — see the file's header. */
 @import "./styles/skins/studio.css";
+/* The user's own text style for a lyrics view, over whichever skin draws
+   it — see the file's header on why it is a layer. */
+@import "./styles/lyrics-text-style.css";
 @import "./styles/podcasts.css";
 
 /* A closed <select> is drawn by the page, never by the platform (#1131).
