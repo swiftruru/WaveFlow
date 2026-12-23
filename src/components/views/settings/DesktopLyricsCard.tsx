@@ -32,14 +32,10 @@ import {
   useDesktopLyricsStyle,
   type DesktopLyricsStyle,
 } from "../../../hooks/useDesktopLyricsStyle";
+import { DesktopLyricsFontBar } from "./DesktopLyricsFontBar";
 import { DesktopLyricsPresets } from "./DesktopLyricsPresets";
 import { FontPickerModal } from "./FontPickerModal";
-import {
-  ColorField,
-  PickerField,
-  RangeField,
-  ToggleField,
-} from "./LyricsStyleFields";
+import { ColorField, RangeField, ToggleField } from "./LyricsStyleFields";
 
 /** The preview's ceiling, in px: the card is narrower than the overlay,
  *  and past this a large size would show less of the line, not more. */
@@ -139,94 +135,105 @@ export function DesktopLyricsCard() {
 
       {/* Preview on a fixed dark ground: the overlay floats over whatever
           is on the desktop, and this is closer to that than the settings
-          page's own background would be. */}
-      <div
-        aria-hidden="true"
-        className="rounded-xl bg-zinc-800 bg-[linear-gradient(135deg,#3f3f46,#18181b)] px-4 py-5 text-center overflow-hidden"
-      >
-        {/* A flex column, as the overlay is: in a block the negative
-            margins a tight line spacing puts on the two rows would
-            collapse into one, and the rows would sit further apart here
-            than in the window. */}
+          page's own background would be. The font is chosen right under
+          it, in the same frame. */}
+      <div className="overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-800">
         <div
-          className="inline-flex max-w-full flex-col rounded-lg px-3 py-2"
-          style={{
-            backgroundColor: `rgba(0,0,0,${style.backgroundOpacity / 100})`,
-          }}
+          aria-hidden="true"
+          className="bg-zinc-800 bg-[linear-gradient(135deg,#3f3f46,#18181b)] px-4 py-5 text-center overflow-hidden"
         >
-          <PreviewLine
-            look={style}
-            text={`${previewSung} ${previewUnsung}`}
+          {/* A flex column, as the overlay is: in a block the negative
+              margins a tight line spacing puts on the two rows would
+              collapse into one, and the rows would sit further apart here
+              than in the window. */}
+          <div
+            className="inline-flex max-w-full flex-col rounded-lg px-3 py-2"
             style={{
-              fontFamily: font.fontFamily,
-              fontSize: previewSize,
-              fontWeight: style.fontWeight,
+              backgroundColor: `rgba(0,0,0,${style.backgroundOpacity / 100})`,
             }}
           >
-            {style.fillSoftness > 0 ? (
-              // A soft edge has no place between two spans: the line is
-              // drawn the way the overlay draws a word, the sung colour
-              // over the other and masked, stopped part of the way.
-              <span className="karaoke-word">
-                <span style={{ color: style.textColor }}>
-                  {previewSung} {previewUnsung}
+            <PreviewLine
+              look={style}
+              text={`${previewSung} ${previewUnsung}`}
+              style={{
+                fontFamily: font.fontFamily,
+                fontSize: previewSize,
+                fontWeight: style.fontWeight,
+              }}
+            >
+              {style.fillSoftness > 0 ? (
+                // A soft edge has no place between two spans: the line is
+                // drawn the way the overlay draws a word, the sung colour
+                // over the other and masked, stopped part of the way.
+                <span className="karaoke-word">
+                  <span style={{ color: style.textColor }}>
+                    {previewSung} {previewUnsung}
+                  </span>
+                  <span
+                    className="karaoke-word__fill karaoke-word__fill--soft"
+                    data-kw-dir={i18n.dir()}
+                    style={
+                      {
+                        color: style.highlightColor,
+                        "--kw-fill": "68%",
+                        "--kw-soft": `${style.fillSoftness}em`,
+                      } as CSSProperties
+                    }
+                  >
+                    {previewSung} {previewUnsung}
+                  </span>
                 </span>
-                <span
-                  className="karaoke-word__fill karaoke-word__fill--soft"
-                  data-kw-dir={i18n.dir()}
-                  style={
-                    {
-                      color: style.highlightColor,
-                      "--kw-fill": "68%",
-                      "--kw-soft": `${style.fillSoftness}em`,
-                    } as CSSProperties
-                  }
-                >
-                  {previewSung} {previewUnsung}
-                </span>
-              </span>
-            ) : (
-              <>
-                <span style={{ color: style.highlightColor }}>
-                  {previewSung}
-                </span>{" "}
-                <span style={{ color: style.textColor }}>
-                  {previewUnsung}
-                </span>
-              </>
-            )}
-          </PreviewLine>
-          {/* The row under the line, as the overlay draws it: the line
+              ) : (
+                <>
+                  <span style={{ color: style.highlightColor }}>
+                    {previewSung}
+                  </span>{" "}
+                  <span style={{ color: style.textColor }}>
+                    {previewUnsung}
+                  </span>
+                </>
+              )}
+            </PreviewLine>
+            {/* The row under the line, as the overlay draws it: the line
               spacing is the distance between the two, and one row alone
               would not show it. Shown whenever the overlay can have that
               row, which a translation fills as well as the next line. */}
-          {(style.showNextLine || style.showTranslation) && (
-            <PreviewLine
-              look={style}
-              text={previewNext}
-              style={{
-                fontFamily: secondFont.fontFamily ?? font.fontFamily,
-                fontSize: Math.round(previewSize * style.secondLineScale),
-                fontWeight: secondWeight,
-                color: style.textColor,
-                opacity: style.secondLineOpacity,
-              }}
-            >
-              {previewNext}
-            </PreviewLine>
-          )}
-          {style.showProgress && (
-            <div
-              className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full"
-              style={{ backgroundColor: `${style.textColor}40` }}
-            >
+            {(style.showNextLine || style.showTranslation) && (
+              <PreviewLine
+                look={style}
+                text={previewNext}
+                style={{
+                  fontFamily: secondFont.fontFamily ?? font.fontFamily,
+                  fontSize: Math.round(previewSize * style.secondLineScale),
+                  fontWeight: secondWeight,
+                  color: style.textColor,
+                  opacity: style.secondLineOpacity,
+                }}
+              >
+                {previewNext}
+              </PreviewLine>
+            )}
+            {style.showProgress && (
               <div
-                className="h-full w-2/5 rounded-full"
-                style={{ backgroundColor: style.highlightColor }}
-              />
-            </div>
-          )}
+                className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full"
+                style={{ backgroundColor: `${style.textColor}40` }}
+              >
+                <div
+                  className="h-full w-2/5 rounded-full"
+                  style={{ backgroundColor: style.highlightColor }}
+                />
+              </div>
+            )}
+          </div>
         </div>
+        <DesktopLyricsFontBar
+          family={drawnFamily}
+          weight={style.fontWeight}
+          fontFamily={font.fontFamily}
+          missing={font.missing}
+          disabled={!ready}
+          onOpen={() => setFontAtOpen(style.fontFamily)}
+        />
       </div>
 
       <DesktopLyricsPresets
@@ -239,17 +246,6 @@ export function DesktopLyricsCard() {
         <legend className="sr-only">
           {t("settings.organization.groups.desktopLyrics")}
         </legend>
-        <PickerField
-          label={t("settings.desktopLyrics.font")}
-          valueText={
-            style.fontFamily || t("settings.desktopLyrics.fontDefault")
-          }
-          valueStyle={{ fontFamily: font.fontFamily }}
-          note={
-            font.missing ? t("settings.desktopLyrics.fontMissing") : undefined
-          }
-          onOpen={() => setFontAtOpen(style.fontFamily)}
-        />
         <RangeField
           label={t("settings.desktopLyrics.fontSize")}
           valueText={`${style.fontSize}px`}

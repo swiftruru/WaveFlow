@@ -260,7 +260,7 @@ export function FontPickerPreview({
  * its own face over its number; `used` is the face the lyrics take. A
  * variable face is one file, shown once with the span of its axis.
  */
-function FontWeights({
+export function FontWeights({
   family,
   used,
   label,
